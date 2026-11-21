@@ -8,6 +8,17 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ## [Sin publicar]
 
+### Añadido
+
+- Prueba de sandbox para la Mac App Store (2026-11-21):
+  `Resources/Marcus.entitlements` y `scripts/build-sandboxed.sh`, que
+  produce `dist/Marcus-sandbox.app` firmado ad hoc con sandbox y el id
+  `com.cubakumori.marcus.test`. La app publicada no cambia. Resultado:
+  el editor funciona entero; imprimir y el PDF necesitan el permiso de
+  red para que WebKit arranque, y las imágenes y enlaces relativos
+  necesitan permiso de carpeta (marcadores, siguiente paso). Tabla y
+  decisiones en el ROADMAP, «Candidatas».
+
 ## [0.13.0] - 2026-10-05
 
 Marcus habla con el resto del Mac y avisa cuando espera: un panel

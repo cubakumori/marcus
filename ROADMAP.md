@@ -56,7 +56,7 @@ Son requisitos, no aspiraciones. Se verifican con tests de rendimiento y bloquea
 
 - i18n: los `.xcstrings` son la fuente editable; tras cambiar cadenas, ejecutar `scripts/compile-strings.sh` y commitear los `.lproj` generados (`swift build` aún no compila catálogos). La guía (`Guide.*.md`) vive fuera de los `.lproj` a propósito
 - El Info.plist va incrustado por flag del linker y SwiftPM no lo rastrea: tras editarlo, forzar un re-enlace (p. ej. borrar el binario de `.build`)
-- Verificación de UI sin interacción: ganchos por argumento de lanzamiento (`-MarcusDebug… valor`), leídos de UserDefaults. Lanzar siempre con `-ApplePersistenceIgnoreState YES` y `-MarcusDebugNoActivate YES` (una app que se activa se traga lo que el usuario teclea en otra, y el autoguardado lo persiste). La restauración de sesión solo se prueba con un bundle `.app` **con otro `CFBundleIdentifier`** (p. ej. `com.cubakumori.marcus.test`), que aísla preferencias y estado del Marcus real, y `-NSQuitAlwaysKeepsWindows YES`. Preferir los volcados JSON a las capturas de pantalla (`screencapture` exige permiso y capta la pantalla del usuario; `-MarcusDebugSnapshot` no)
+- Verificación de UI sin interacción: ganchos por argumento de lanzamiento (`-MarcusDebug… valor`), leídos de UserDefaults. Lanzar siempre con `-ApplePersistenceIgnoreState YES` y `-MarcusDebugNoActivate YES` (una app que se activa se traga lo que el usuario teclea en otra, y el autoguardado lo persiste). La restauración de sesión solo se prueba con un bundle `.app` **con otro `CFBundleIdentifier`** (p. ej. `com.cubakumori.marcus.test`), que aísla preferencias y estado del Marcus real, y `-NSQuitAlwaysKeepsWindows YES`. Preferir los volcados JSON a las capturas de pantalla (`screencapture` exige permiso y capta la pantalla del usuario; `-MarcusDebugSnapshot` no). En el bundle con sandbox (`scripts/build-sandboxed.sh`) los ganchos solo pueden escribir dentro del contenedor (`~/Library/Containers/com.cubakumori.marcus.test/Data/tmp`) y los documentos se pasan con `open -g -n -a … doc.md --args …`, no por ruta en un gancho
 
 | Gancho | Qué hace |
 |--------|----------|
@@ -290,9 +290,11 @@ aquí solo lo que queda por delante.
 - Las acciones de Atajos (v0.13.0) no pueden ejecutarse con la firma ad
   hoc (ver «Candidatas», decisiones heredadas): se probarán de verdad con
   la cuenta de desarrollador
-- Siguiente: Writing Tools y más idiomas, en el orden que decida
-  Ernesto. Quick Look queda
-  pospuesta hasta decidir la firma (ver «Candidatas»)
+- Camino a la 1.0 (acordado 2026-10-05): sandbox → cuenta de Apple
+  Developer → comprobar Writing Tools; idiomas y Quick Look solo bajo
+  demanda; sin más candidatas de editor. La prueba de sandbox está hecha
+  (2026-11-21, tabla en «Candidatas»); siguiente: los marcadores por
+  carpeta
 - Release automatizada por tag en CI: aplazada por Ernesto (2026-10-03).
   Desde 2026-10-04 las versiones nuevas llevan solo tag en GitHub, sin
   release ni `.dmg` (ver «Presentación» y DEPLOY)
@@ -302,20 +304,86 @@ aquí solo lo que queda por delante.
 ## Candidatas para fases futuras
 
 - **Sandbox para la Mac App Store con security-scoped bookmarks**
-  (anotada 2026-10-03, requisito para vender en la App Store; D9). En
-  sandbox, Marcus solo puede leer el archivo que el usuario abrió, no los
-  de al lado: se romperían las imágenes relativas en la vista previa, en
-  el HTML/PDF exportados y en el RTF, el ⌘-clic en enlaces relativos y,
-  en parte, «Abrir cualquier archivo de texto». Solución (la de iA Writer
-  y similares): la primera vez que un documento referencia archivos de su
-  carpeta, Marcus pide acceso a esa carpeta con un `NSOpenPanel`
-  explicado («Permitir que Marcus muestre las imágenes de esta carpeta»),
-  guarda un *security-scoped bookmark* y lo reutiliza en los siguientes
-  arranques, sin volver a preguntar. Antes de pagar la cuenta de
-  desarrollador: una prueba corta que construya Marcus con el
-  entitlement de sandbox y liste qué se rompe (restauración de sesión,
-  recarga por cambio externo, Compartir, impresión…), para conocer el
-  coste real
+  (anotada 2026-10-03, requisito para vender en la App Store; D9).
+  **Prueba hecha el 2026-11-21** con `scripts/build-sandboxed.sh`
+  (`dist/Marcus-sandbox.app`: el bundle de siempre firmado ad hoc con
+  `Resources/Marcus.entitlements` y el id `com.cubakumori.marcus.test`,
+  que le da contenedor, preferencias y estado propios). Medido con los
+  ganchos escribiendo en `~/Library/Containers/com.cubakumori.marcus.test/Data/tmp`
+  (legible desde fuera), documentos scratch abiertos con `open -g -n -a`
+  (Launch Services concede el archivo; una ruta pasada por argumento no)
+  y las denegaciones del registro unificado (`log show`, proceso
+  `kernel`, «Sandbox: Marcus deny»). Lo dudoso se contrastó con un gemelo
+  sin sandbox del mismo binario.
+
+  | Función | Resultado | Detalle |
+  |---------|-----------|---------|
+  | Arranque | Funciona | 205–248 ms hasta poder teclear en cuatro arranques seguidos (161–210 templado); sin diferencia apreciable con el bundle normal (176–193). Presupuesto < 500 ms |
+  | Preferencias y estado | Funciona | Viven en el contenedor (`Data/Library/Preferences`); el sistema migró solo el `.plist` que había fuera |
+  | Abrir desde Finder / `open -a` (`.md`, `.txt`) | Funciona | Formato, subtítulo y resaltado correctos |
+  | Abrir cualquier texto (`.xyz` con el ajuste) | Funciona | Quien concede el acceso es el sistema al abrir; el ajuste solo decide el tipo. Sin cambios |
+  | Guardar (⌘S) | Funciona | Escritura segura en la carpeta del documento, sin denegaciones |
+  | Recarga por cambio externo | Funciona | El texto añadido desde fuera aparece |
+  | Restauración de sesión | Funciona | El documento vuelve con su ruta; AppKit guarda el permiso por su cuenta |
+  | AppleScript | Funciona | `count`, `name`, `text` y también `open POSIX file` de un vecino (el evento trae el permiso) |
+  | Exportar RTF y Word | Funciona | El archivo sale bien (las imágenes del Word, en otra fila; las del RTF ya iban como texto alternativo) |
+  | Compartir como HTML | Funciona | El archivo temporal cae en el `tmp` del contenedor y el sistema ofrece los mismos servicios (AirDrop, Mail, Notas…) |
+  | Insertar imagen (ruta de ⌘V) | Funciona | El enlace relativo se escribe bien; verla es otra fila |
+  | Guía, idioma de ortografía, Servicio «documento nuevo con la selección» | Funciona | Igual que sin sandbox |
+  | Imprimir y exportar a PDF (Markdown y texto plano), Compartir como PDF | **Necesita entitlement** | Sin `com.apple.security.network.client` WebKit no arranca su proceso de contenido («does not have permission to communicate with network resources») y no sale ningún PDF; con él, los tres funcionan. Marcus no abre conexiones: el permiso es solo para que WebKit exista |
+  | Imágenes relativas en la vista previa | **Necesita marcador** | Se ve `[img/foto.png]`; `deny file-read-data …/img/foto.png` |
+  | Imágenes en HTML, PDF y Word exportados o compartidos | **Necesita marcador** | El HTML sale sin `data:`, el PDF pesa 13 KB frente a 21 KB, el `.docx` sale sin `word/media`. El texto alternativo queda en su lugar: degradación honesta, no error |
+  | Abrir por ruta un archivo vecino (base del ⌘-clic relativo) | **Necesita marcador** | `deny file-read-data …/otro.md`; el gancho de «Abrir en Marcus» con portapapeles privado falla igual (el portapapeles real del sistema sí trae permiso: comprobar con la firma definitiva) |
+  | Mover a Aplicaciones | Roto por diseño | Escribe en `/Applications` y lanza un `sh`: desactivar en sandbox (la App Store instala donde debe). No se pulsó el botón; es lectura del código |
+  | Acción «Crear documento» sin carpeta | Roto por diseño | `Documentos` es en sandbox la carpeta del contenedor, invisible para el usuario. No ejecutable con firma ad hoc; es lectura del código |
+  | Copiar como HTML, autoguardado al salir | Sin medir | Los ganchos tampoco actúan en el gemelo sin sandbox (sin ventana clave); van a la ronda manual. Copiar HTML comparte ruta con el HTML compartido |
+  | Guardar como, Abrir…, Insertar imagen por panel, arrastrar, ⌘V de Finder, ⌘-clic web y relativo, imprimir con panel, recientes | Ronda manual | Paneles y gestos del sistema: pasos en `dist/prueba-sandbox/PASOS-sandbox.md` |
+
+  Ruido conocido del registro, sin efecto: `linkd.autoShortcut` (Atajos
+  sin equipo), `DetachedSignatures`, `iokit-open-user-client
+  AppleNVMeEANUC` y `file-read-xattr ~/Library/Mobile Documents`.
+
+  Decisiones que deja la prueba:
+  - *Coste real de la 1.0*: el editor entero funciona en sandbox sin
+    tocar código. Quedan tres trabajos: el entitlement de red (hecho en
+    el archivo, a confirmar por Ernesto), los marcadores por carpeta y
+    dos apagados (mover a Aplicaciones; carpeta por defecto de «Crear
+    documento»). No hace falta xcodegen para el sandbox de la app
+  - *Red*: aceptar `network.client` (recomendado; en la ficha de la App
+    Store no cuenta como recogida de datos) o reescribir la impresión de
+    Markdown sin WebKit (semanas, y contra D7)
+  - *Abrir cualquier texto*: se queda como está
+  - *Crear documento*: en sandbox, exigir la carpeta (parámetro
+    obligatorio) en vez de inventar una por defecto
+  - *Marcadores*: alcance propuesto para la siguiente sesión, pendiente
+    del visto bueno de Ernesto:
+    - Se pide **la carpeta del documento**, y solo cuando hace falta: al
+      fallar la lectura de una imagen local o al hacer ⌘-clic en un
+      enlace relativo. Nunca al abrir ni con un modal no pedido: una
+      franja en la vista previa («Marcus necesita permiso para mostrar
+      las imágenes de esta carpeta» · Permitir…) abre un `NSOpenPanel`
+      ya situado en esa carpeta
+    - Exportar, imprimir y Compartir con imágenes sin permiso: una hoja
+      previa con «Permitir…» y «Exportar sin imágenes»
+    - El marcador (`.withSecurityScope`) se guarda en las preferencias
+      por ruta de carpeta, se resuelve al abrir un documento de esa
+      carpeta o de una subcarpeta, se renueva si está caducado y el
+      acceso dura mientras haya documentos abiertos de ella
+    - Lógica pura en MarcusCore con tests (qué carpeta cubre qué URL,
+      cuál pedir); la parte AppKit, fina. Fuera de sandbox todo es
+      no-op (detección por `APP_SANDBOX_CONTAINER_ID`): el Marcus de
+      GitHub no cambia
+    - Con permiso, el ⌘-clic relativo abre en Marcus lo que sea texto y
+      delega el resto en el sistema
+    - Ajustes: un botón «Olvidar carpetas permitidas»; sin lista
+    - En el mismo paquete: apagar mover a Aplicaciones en sandbox y la
+      carpeta obligatoria de «Crear documento»
+    - Fuera: marcadores de ámbito de documento, pedir el disco o la
+      carpeta de usuario enteros, adivinar carpetas superiores (`../img`
+      se resuelve eligiendo el usuario la carpeta madre en el panel)
+    - Verificación: tests de la lógica, volcado del estado de permisos
+      en DumpDocState, y ronda manual con `Marcus-sandbox.app` (el panel
+      solo lo puede pulsar una persona)
 - **Vista rápida (Quick Look)** (anotada 2026-10-03, idea tomada de
   MarkEdit): espacio en Finder sobre un `.md` lo muestra renderizado.
   Extensión de Quick Look nativa que reutiliza `MarkdownPreviewRenderer`;

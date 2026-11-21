@@ -72,6 +72,13 @@ scripts/verify-intents.sh "$APP"
 echo "==> Firmando (ad-hoc)"
 codesign --force --sign - "$APP"
 
+# scripts/build-sandboxed.sh solo necesita el .app.
+if [ -n "${MARCUS_SKIP_DMG:-}" ]; then
+  echo ""
+  echo "Listo: ${APP} (sin .dmg)"
+  exit 0
+fi
+
 echo "==> Creando ${DMG}"
 STAGING="dist/.dmg-staging"
 rm -rf "$STAGING" "$DMG"
