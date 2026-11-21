@@ -346,17 +346,18 @@ aquí solo lo que queda por delante.
   Decisiones que deja la prueba:
   - *Coste real de la 1.0*: el editor entero funciona en sandbox sin
     tocar código. Quedan tres trabajos: el entitlement de red (hecho en
-    el archivo, a confirmar por Ernesto), los marcadores por carpeta y
+    el archivo, aceptado por Ernesto el 2026-11-21), los marcadores por carpeta y
     dos apagados (mover a Aplicaciones; carpeta por defecto de «Crear
     documento»). No hace falta xcodegen para el sandbox de la app
-  - *Red*: aceptar `network.client` (recomendado; en la ficha de la App
-    Store no cuenta como recogida de datos) o reescribir la impresión de
-    Markdown sin WebKit (semanas, y contra D7)
+  - *Red*: `network.client` **aceptado** (2026-11-21). Descartado
+    reescribir la impresión de Markdown sin WebKit (semanas, y contra
+    D7). Marcus sigue sin abrir conexiones
   - *Abrir cualquier texto*: se queda como está
   - *Crear documento*: en sandbox, exigir la carpeta (parámetro
-    obligatorio) en vez de inventar una por defecto
-  - *Marcadores*: alcance propuesto para la siguiente sesión, pendiente
-    del visto bueno de Ernesto:
+    obligatorio) en vez de inventar una por defecto (aceptado con el
+    alcance de marcadores)
+  - *Marcadores*: alcance **aceptado por Ernesto el 2026-11-21**, para
+    la siguiente sesión (no volver a proponerlo):
     - Se pide **la carpeta del documento**, y solo cuando hace falta: al
       fallar la lectura de una imagen local o al hacer ⌘-clic en un
       enlace relativo. Nunca al abrir ni con un modal no pedido: una
