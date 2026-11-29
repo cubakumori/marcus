@@ -25,7 +25,7 @@ Cada decisión es revisable, pero cambiarla exige una razón escrita aquí.
 | D6 | Dialecto | **CommonMark + GFM parcial**: tablas, listas de tareas, tachado. Nada más | Fijarlo ahora evita re-trabajo; es lo que el 95% de archivos `.md` reales usa |
 | D7 | Web views | Prohibidos en la ruta de edición y en el arranque. **Permitido `WKWebView` bajo demanda solo para exportar PDF/imprimir** (JavaScript desactivado, HTML embebido saneado) | La preview será nativa (TextKit); exportar PDF con calidad tipográfica sin WebKit no compensa el esfuerzo |
 | D8 | Empaquetado | SwiftPM con Info.plist embebido (`__info_plist`) en Fase 0–1; proyecto Xcode/xcodegen cuando toque firmar y notarizar | `swift build` + `swift test` funcionan en CI sin Xcode project que mantener |
-| D9 | Distribución | **Releases de GitHub** con `.dmg` firmado ad-hoc (el usuario autoriza la app en Gatekeeper la primera vez). Developer ID + notarización + Sparkle: proceso documentado en DEPLOY.md, pospuesto hasta que exista cuenta de Apple Developer. App Store: se evaluará después (el sandbox complica la recuperación de sesión) | Revisado 2026-07: la cuenta (99 €/año) no compensa para apps personales de audiencia mínima. Si la audiencia crece, el proceso ya está documentado |
+| D9 | Distribución | **Releases de GitHub** con `.dmg` firmado ad-hoc (el usuario autoriza la app en Gatekeeper la primera vez). Developer ID + notarización + Sparkle: proceso documentado en DEPLOY.md, pospuesto hasta que exista cuenta de Apple Developer. App Store: se evaluará después (se temía que el sandbox complicara la recuperación de sesión; medido el 2026-11-21: funciona, ver «Candidatas») | Revisado 2026-07: la cuenta (99 €/año) no compensa para apps personales de audiencia mínima. Si la audiencia crece, el proceso ya está documentado |
 | D10 | Ventanas | Un documento por ventana + pestañas nativas de macOS | Comportamiento estándar de la plataforma, coste cero |
 | D11 | Codificación | Lectura: UTF-8 (con o sin BOM), UTF-16/32 por BOM, y detección de codificación **sin pérdida** como fallback — los binarios (bytes NUL) y las conversiones con pérdida se rechazan con un error claro antes que abrir algo que el autoguardado reescribiría dañado. Escritura: siempre UTF-8 sin BOM. Los fines de línea se preservan de verdad: se detecta el estilo dominante (LF/CRLF/CR) al leer, en memoria solo hay `\n`, y se restaura el estilo al guardar (`TextFile`/`LineEnding` en MarcusCore) | "El archivo es la fuente de verdad" |
 | D12 | Plugins | **Fuera del roadmap.** Queda como principio (opcionales, aislados, sin coste de arranque) pero no se diseña API hasta que exista demanda real | Evita presión de diseño prematura |
@@ -275,7 +275,7 @@ Ronda manual pendiente (Ernesto):
 Nota: la pasada barata de `accessibilityLabel`/rol en las vistas propias
 se consideró para v0.6.0 y se pospone aquí, para no partir el trabajo.
 
-## Estado tras v0.13.0 (actualizado 2026-10-05)
+## Estado tras v0.13.0 (actualizado 2026-11-29)
 
 Los pasos acordados tras v0.8.0 (pegar URL como enlace, Compartir, RTF) y
 las candidatas hechas después están publicados: v0.9.0 (enlace, Compartir,
@@ -286,6 +286,8 @@ primera solo con tag), v0.13.0 (aviso «Descargando de iCloud…», acciones
 de Atajos y diccionario AppleScript). El detalle vive en el CHANGELOG;
 aquí solo lo que queda por delante.
 
+- Sin publicar todavía (CHANGELOG, `[Sin publicar]`): Insertar enlace
+  (⌘K) y la prueba de sandbox con su script
 - Modo concentración descartada el 2026-10-05 tras probarla (ver
   «Candidatas»)
 - Las acciones de Atajos (v0.13.0) no pueden ejecutarse con la firma ad
@@ -409,8 +411,8 @@ aquí solo lo que queda por delante.
     y firma el appex antes que la app. D8 intacto; CI sigue siendo `swift
     build` + `swift test`. Comprobar primero, en una prueba corta, que el
     punto de entrada funciona desde SwiftPM; si no, xcodegen solo para el
-    appex. Para la App Store el sandbox obligará a xcodegen de todos
-    modos: es el momento natural
+    appex. El sandbox de la app no lo exige (prueba del 2026-11-21: se
+    firma desde un script)
   - *Render*: vista nativa (`QLPreviewingController` con un `NSTextView`
     de solo lectura y el `NSAttributedString` del renderer; sin WebKit,
     D7), front matter omitido (D16), **apariencia del sistema** (paleta

@@ -39,6 +39,26 @@ Deja en `dist/` un `Marcus.app` (binario universal arm64 + x86_64, firmado
 ad-hoc) listo para arrastrar a `/Applications`, y un `Marcus-X.Y.Z.dmg` con
 el enlace a Applications dentro. La versión se lee del Info.plist.
 
+`MARCUS_SKIP_DMG=1 scripts/build-dmg.sh` deja solo el `Marcus.app`, sin
+`.dmg` (lo justo para una ronda manual).
+
+### Bundle de prueba con sandbox
+
+```sh
+scripts/build-sandboxed.sh
+```
+
+Deja en `dist/` un `Marcus-sandbox.app`: el mismo bundle, firmado ad-hoc
+con `Resources/Marcus.entitlements` (App Sandbox, archivos elegidos por
+el usuario, marcadores, impresión y cliente de red —este último solo
+para que WebKit arranque al imprimir y exportar a PDF—) y con el
+identificador `com.cubakumori.marcus.test`, de modo que su contenedor
+(`~/Library/Containers/com.cubakumori.marcus.test`), sus preferencias y
+su estado no tocan los del Marcus real. No es distribuible: sirve para
+medir qué funciona dentro del sandbox antes de la App Store. Qué se
+midió, cómo y qué falta (marcadores por carpeta), en el ROADMAP,
+«Candidatas».
+
 Además del binario, el script mete en el `.app` lo que solo existe como
 bundle: los `.lproj` de `Resources/` (títulos de Servicios y cadenas de
 las acciones de Atajos), el diccionario AppleScript `Marcus.sdef` y
@@ -131,9 +151,10 @@ ven pero no corren. Pasos, en orden:
      --sign "Developer ID Application: NOMBRE (TEAMID)" "$APP"
    ```
 
-   Nota (D8): si la app llegara a necesitar entitlements o recursos más
-   complejos, migrar de Info.plist embebido a proyecto Xcode/xcodegen;
-   para el bundle actual el script basta.
+   Nota (D8): los entitlements del sandbox ya se firman desde un script
+   (`build-sandboxed.sh`, prueba del 2026-11-21) sin proyecto Xcode; la
+   migración a Xcode/xcodegen solo haría falta por recursos más
+   complejos (una extensión, App Store Connect).
 
 3. **Notarización** (una vez por release, sobre el `.dmg` ya firmado):
 

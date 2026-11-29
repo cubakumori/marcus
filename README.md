@@ -43,8 +43,10 @@ other text format as honest plain text. Nothing else.
   indexed or stored.
 - Writing aids: opt-in list continuation on Return (bullets, numbered,
   tasks), ⌘B / ⌘I to toggle emphasis on the selection, Unicode
-  superscript/subscript (⌃⌘= / ⌃⌘-), pasting a URL over a selection to
-  make it a link, inserting images as relative links (Format → Insert
+  superscript/subscript (⌃⌘= / ⌃⌘-), Format → Insert Link (⌘K, also on
+  right-click: `[text](url)` with the missing part selected, and a copied
+  URL as the destination), pasting a URL over a selection to make it a
+  link, inserting images as relative links (Format → Insert
   Image… ⌘⇧I, right-click, ⌘V of files copied in Finder, or drag),
   Format → Insert Table… (⌥⌘T, rows × columns, aligned and empty, first
   header cell selected), Tab / Shift-Tab between table cells (Tab on the
@@ -154,6 +156,11 @@ To produce a distributable `Marcus.app` and `.dmg`, see [DEPLOY.md](DEPLOY.md):
 ```sh
 scripts/build-dmg.sh
 ```
+
+`scripts/build-sandboxed.sh` builds a test-only `dist/Marcus-sandbox.app`
+signed with the App Sandbox entitlements (`Resources/Marcus.entitlements`)
+and its own bundle id, to check what the Mac App Store version needs; the
+findings are in the ROADMAP.
 
 ## Project layout
 
