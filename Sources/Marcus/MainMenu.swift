@@ -163,6 +163,7 @@ enum MainMenu {
         menu.addItem(item(L("Superscript"), #selector(EditorViewController.toggleSuperscript(_:)), "=", [.control, .command]))
         menu.addItem(item(L("Subscript"), #selector(EditorViewController.toggleSubscript(_:)), "-", [.control, .command]))
         menu.addItem(.separator())
+        menu.addItem(item(L("Insert Link"), #selector(EditorViewController.insertMarkdownLink(_:)), "k"))
         menu.addItem(item(L("Insert Image…"), #selector(EditorViewController.insertImage(_:)), "i", [.command, .shift]))
         menu.addItem(.separator())
         menu.addItem(item(L("Insert Table…"), #selector(EditorViewController.insertMarkdownTable(_:)), "t", [.command, .option]))

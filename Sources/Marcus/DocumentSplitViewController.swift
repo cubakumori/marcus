@@ -171,6 +171,26 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
                     toFile: parts[2], atomically: true, encoding: .utf8)
             }
         }
+        // Runs Insert Link over a range 2 s in and dumps text and selection:
+        // `-MarcusDebugInsertLink "loc,len;/out.json"`, with an optional
+        // third field standing in for the clipboard (`…;https://x`).
+        if let spec = UserDefaults.standard.string(forKey: "MarcusDebugInsertLink"), !debugLinkInserted {
+            debugLinkInserted = true
+            let parts = spec.components(separatedBy: ";")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { [weak self] in
+                guard let self, parts.count >= 2,
+                      case let loc = parts[0].components(separatedBy: ","),
+                      loc.count == 2, let l = Int(loc[0]), let n = Int(loc[1]) else { return }
+                let result = self.editorController.debugInsertLink(
+                    selection: NSRange(location: l, length: n), clipboard: parts.count > 2 ? parts[2] : nil)
+                let escaped = result.text.replacingOccurrences(of: "\\", with: "\\\\")
+                    .replacingOccurrences(of: "\"", with: "\\\"")
+                    .replacingOccurrences(of: "\n", with: "\\n")
+                let json = "{\"text\": \"\(escaped)\", \"selection\": [\(result.selection.location), " +
+                    "\(result.selection.length)], \"handled\": \(result.handled)}"
+                try? json.write(toFile: parts[1], atomically: true, encoding: .utf8)
+            }
+        }
         // Pastes image files as if copied in Finder and dumps the result:
         // `-MarcusDebugInsertImage "/a.png,/b.png;loc,len;/out.json"`.
         if let spec = UserDefaults.standard.string(forKey: "MarcusDebugInsertImage"), !debugImagesInserted {
@@ -387,6 +407,7 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
     }
 
     private var debugPDFExported = false
+    private var debugLinkInserted = false
     private var debugToggleScheduled = false
     private var debugCaretScheduled = false
     private var debugSyncDumpScheduled = false

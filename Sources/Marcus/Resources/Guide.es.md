@@ -114,7 +114,13 @@ Un [enlace](https://example.com) se abre con ⌘-clic — el clic normal lo
 edita, como corresponde en un editor. Los enlaces e imágenes relativos
 se resuelven contra la carpeta del documento.
 
-Para crear uno, selecciona el texto y pega la URL (⌘V): la selección se
+Para crear uno, Formato → Insertar enlace (⌘K, también con clic
+derecho) escribe `[texto](url)` y deja seleccionado lo que falta por
+escribir: la `url` si había texto seleccionado, el texto si no lo había o
+si lo seleccionado era ya una URL. Si acabas de copiar una URL, la pone
+ella sola.
+
+O más corto: selecciona el texto y pega la URL (⌘V): la selección se
 convierte en `[texto](url)` en vez de sustituirse. Solo salta con una URL
 de verdad (`https://…`, `mailto:…` y similares — no un `example.com` a
 secas) y solo sobre una selección de una línea; en cualquier otro caso se
@@ -158,6 +164,7 @@ horizontal sigue siendo Markdown normal.
 | ⌘B / ⌘I | Negrita / cursiva sobre la selección |
 | ⌃⌘= / ⌃⌘- | Superíndice / subíndice sobre la selección (Unicode) |
 | ⌘V sobre una selección | Con una URL en el portapapeles: convierte la selección en enlace |
+| ⌘K | Insertar enlace (también con clic derecho) |
 | ⌘⇧I | Insertar imagen (también con clic derecho, ⌘V de imágenes copiadas en Finder o arrastrando) |
 | ⌥⌘T | Insertar tabla (filas × columnas; también con clic derecho) |
 | ⇥ / ⇧⇥ | Dentro de una tabla, celda siguiente / anterior; en la última celda, fila nueva |

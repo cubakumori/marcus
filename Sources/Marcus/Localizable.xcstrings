@@ -251,6 +251,17 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Insertar" } }
       }
     },
+    "Insert Link" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Insertar enlace" } }
+      }
+    },
+    "text" : {
+      "comment" : "Placeholder for the link text that Insert Link leaves selected: [text](url)",
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "texto" } }
+      }
+    },
     "Insert Table" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Insertar tabla" } }

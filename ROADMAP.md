@@ -68,6 +68,7 @@ Son requisitos, no aspiraciones. Se verifican con tests de rendimiento y bloquea
 | `-MarcusDebugWrap "*;loc,len;/o.json"` · `"…;dead"` · `"41+option 49;loc,len;/o.json;keys"` | Selecciona el rango y teclea esa tecla como el teclado (vuelca texto, selección y `handled` = envolvió) · con `;dead`, las llamadas de tecla muerta hechas a mano (texto marcado y luego el carácter) · con `;keys`, el primer campo son códigos de tecla (`41+option` = Opción+Ñ, `49` = espacio, `33` = acento grave en el teclado español) convertidos en eventos reales que pasan por el contexto de entrada, teclas muertas de la distribución actual incluidas; deja además `/o.json.trace.txt` con las llamadas a `setMarkedText`/`insertText` recibidas. El ajuste se apaga con `-MarcusWrapSelection NO`. OJO: `[` no puede ir como argumento (UserDefaults interpreta los valores que empiezan por `[`, `(` o `{` como plist y el gancho no recibe nada); el corchete lo cubren los tests. Verificado 2026-10-05: Opción+Ñ+espacio y acento grave+espacio envuelven; el gesto repetido da `~~x~~`; la secuencia Opción+Ñ+Ñ+espacio pierde la segunda virgulilla en la simulación pero **con el teclado real funciona** (ronda de Ernesto, 2026-10-05): límite del modo `keys`, no de la app |
 | `-MarcusDebugApplyScript "sub;loc,len;/out.json"` | Aplica sub/superíndice a un rango (len 0: palabra del caret) y vuelca el texto |
 | `-MarcusDebugPaste "https://x;loc,len;/out.json"` | Pega el texto sobre el rango por la ruta de ⌘V desde un portapapeles privado (el del usuario no se toca) y vuelca texto, caret y si creó enlace |
+| `-MarcusDebugInsertLink "loc,len;/o.json"` · `"loc,len;/o.json;https://x"` | Ejecuta Insertar enlace (⌘K) sobre el rango y vuelca texto, selección y `handled` · el tercer campo hace de portapapeles (el del usuario no se lee) |
 | `-MarcusDebugInsertImage "/a.png,/b.png;loc,len;/o.json"` | Pega esos archivos como si vinieran de Finder (portapapeles privado) sobre el rango y vuelca texto, selección, si se trató y si apareció el aviso de guardar |
 | `-MarcusDebugFormatTable "offset;/o.json"` · `-MarcusDebugInsertTable "offset;filas;columnas;/o.json"` · `-MarcusDebugTableTab "offset;forward\|backward;/o.json"` · `-MarcusDebugShowInsertTable YES` | Formatea la tabla bajo el offset · inserta una tabla vacía sin la hoja · ⇥/⇧⇥ entre celdas (vuelcan texto, selección y `handled`) · abre la hoja de Insertar tabla |
 | `-MarcusDebugServiceText "texto;/o.json"` · `-MarcusDebugServiceOpen "/a.md,/b.txt;/o.json"` | Llaman al proveedor de Servicios con un portapapeles privado como haría el sistema (vuelcan el documento nuevo · los documentos abiertos). ACTIVAN la app. Que el sistema ve los servicios se comprueba sin lanzar nada: `lsregister -f dist/Marcus.app` + `pbs -update` + `pbs -dump` |
@@ -498,6 +499,10 @@ aquí solo lo que queda por delante.
     AppKit sin WebKit; exportaciones y Compartir siguen desactivados en
     esos formatos
   - Sub/superíndices: comprometida como D17
+  - Insertar enlace (2026-11-29, excepción de Ernesto al «sin más
+    candidatas de editor»): sin hoja ni diálogo, sin des-envolver, sin
+    enlaces de referencia. Elegir un archivo con panel para un enlace
+    relativo queda para después de los marcadores (toca el sandbox)
   - Envolver la selección (2026-10-04): sin comillas ni paréntesis (no son
     sintaxis), sin des-envolver al teclear (eso es ⌘B/⌘I); las teclas
     muertas del teclado español se cubren en `setMarkedText`

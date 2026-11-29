@@ -112,6 +112,8 @@
 	<string>Insertar</string>
 	<key>Insert Image…</key>
 	<string>Insertar imagen…</string>
+	<key>Insert Link</key>
+	<string>Insertar enlace</string>
 	<key>Insert Table</key>
 	<string>Insertar tabla</string>
 	<key>Insert Table…</key>
@@ -282,5 +284,7 @@
 	<string>Aumentar tamaño</string>
 	<key>Zoom Out</key>
 	<string>Reducir tamaño</string>
+	<key>text</key>
+	<string>texto</string>
 </dict>
 </plist>

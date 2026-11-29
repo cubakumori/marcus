@@ -143,13 +143,15 @@ final class EditorTextView: NSTextView {
         return files
     }
 
-    /// Insert Image… heads the right-click menu too: picking a file there
+    /// Insert Link and Insert Image… head the right-click menu too: picking a file there
     /// beats arranging windows side by side to drag one.
     override func menu(for event: NSEvent) -> NSMenu? {
         let menu = super.menu(for: event) ?? NSMenu()
         guard isEditable, allowsMarkdownAids() else { return menu }
+        menu.insertItem(NSMenuItem(title: L("Insert Link"),
+                                   action: #selector(EditorViewController.insertMarkdownLink(_:)), keyEquivalent: ""), at: 0)
         menu.insertItem(NSMenuItem(title: L("Insert Image…"),
-                                   action: #selector(EditorViewController.insertImage(_:)), keyEquivalent: ""), at: 0)
+                                   action: #selector(EditorViewController.insertImage(_:)), keyEquivalent: ""), at: 1)
         // Format Table only where there is one, Insert Table… everywhere
         // else: a right-click moves the caret, so the row under the pointer
         // decides.
@@ -157,8 +159,8 @@ final class EditorTextView: NSTextView {
         menu.insertItem(NSMenuItem(title: inTable ? L("Format Table") : L("Insert Table…"),
                                    action: inTable ? #selector(EditorViewController.formatTable(_:))
                                                    : #selector(EditorViewController.insertMarkdownTable(_:)),
-                                   keyEquivalent: ""), at: 1)
-        menu.insertItem(.separator(), at: 2)
+                                   keyEquivalent: ""), at: 2)
+        menu.insertItem(.separator(), at: 3)
         return menu
     }
 
@@ -538,7 +540,7 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, @preconc
         if markdownOnly.contains(menuItem.action) {
             return document.format.supportsMarkdown
         }
-        if menuItem.action == #selector(insertImage(_:)) {
+        if menuItem.action == #selector(insertImage(_:)) || menuItem.action == #selector(insertMarkdownLink(_:)) {
             return document.format.supportsMarkdown && textView.isEditable
         }
         if menuItem.action == #selector(formatTable(_:)) {
@@ -676,6 +678,34 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, @preconc
     }
 
     // MARK: - Images
+
+    /// Format → Insert Link (⌘K, also on right-click): `[text](url)` around
+    /// the selection, with the part still to type left selected; a URL on
+    /// the clipboard fills the destination (`LinkInsert`). Named apart from
+    /// AppKit's own link panel actions on purpose.
+    @objc func insertMarkdownLink(_ sender: Any?) {
+        insertLink(clipboard: NSPasteboard.general.string(forType: .string))
+    }
+
+    /// The clipboard comes as a parameter so the verification hook never
+    /// reads the user's.
+    @discardableResult
+    func insertLink(clipboard: String?) -> Bool {
+        guard textView.isEditable, document.format.supportsMarkdown else { return false }
+        let range = textView.selectedRange()
+        let selected = (textView.string as NSString).substring(with: range)
+        guard let insertion = LinkInsert.insertion(selection: selected, clipboard: clipboard,
+                                                   textPlaceholder: L("text")) else {
+            NSSound.beep()
+            return false
+        }
+        view.window?.makeFirstResponder(textView)
+        // The keyboard's own path: one undo step, delegate callbacks.
+        textView.insertText(insertion.text, replacementRange: range)
+        textView.setSelectedRange(NSRange(location: range.location + insertion.selection.location,
+                                          length: insertion.selection.length))
+        return true
+    }
 
     /// Format → Insert Image… (⌘⇧I, also on right-click): the open panel
     /// on images, starting in the document's folder; the choice lands as
@@ -1009,6 +1039,14 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, @preconc
         // Same fallback as paste(_:), which reads the general pasteboard.
         if !linked { textView.readSelection(from: pasteboard) }
         return (textView.string, textView.selectedRange().location, linked)
+    }
+
+    /// For -MarcusDebugInsertLink: selects a range and runs Insert Link with
+    /// `clipboard` standing in for the user's. Returns text and selection.
+    func debugInsertLink(selection: NSRange, clipboard: String?) -> (text: String, selection: NSRange, handled: Bool) {
+        textView.setSelectedRange(selection)
+        let handled = insertLink(clipboard: clipboard)
+        return (textView.string, textView.selectedRange(), handled)
     }
 
     /// For -MarcusDebugInsertImage: pastes `files` as if copied in Finder,

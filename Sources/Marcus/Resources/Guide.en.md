@@ -103,7 +103,12 @@ A [link](https://example.com) opens with ⌘-click — a plain click edits
 it, as it should in an editor. Relative links and images resolve against
 the document's folder.
 
-To make one, select the text and paste the URL (⌘V): the selection
+To make one, Format → Insert Link (⌘K, also on right-click) writes
+`[text](url)` and leaves selected the part still to type: the `url` if
+there was text selected, the text if there was none or if the selection
+was already a URL. If you have just copied a URL, it goes in by itself.
+
+Or shorter: select the text and paste the URL (⌘V): the selection
 becomes `[text](url)` instead of being replaced. It only triggers on a
 real URL (`https://…`, `mailto:…` and the like — not a bare `example.com`)
 and only over a selection on one line; anything else pastes as usual, and
@@ -147,6 +152,7 @@ still plain Markdown.
 | ⌘B / ⌘I | Bold / italic on the selection |
 | ⌃⌘= / ⌃⌘- | Superscript / subscript on the selection (Unicode) |
 | ⌘V over a selection | With a URL on the clipboard: makes the selection a link |
+| ⌘K | Insert link (also on right-click) |
 | ⌘⇧I | Insert image (also on right-click, ⌘V of images copied in Finder, or drag) |
 | ⌥⌘T | Insert table (rows × columns; also on right-click) |
 | ⇥ / ⇧⇥ | Inside a table, next / previous cell; on the last cell, a new row |

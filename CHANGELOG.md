@@ -10,6 +10,15 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ### Añadido
 
+- Formato → Insertar enlace (⌘K, también con clic derecho en el editor,
+  junto a imagen y tabla): escribe `[texto](url)` sin diálogos y deja
+  seleccionado lo que falta. Con texto seleccionado, lo convierte en el
+  texto del enlace y selecciona `url`; sin selección, o si lo
+  seleccionado es ya una URL, selecciona `texto`. Una URL en el
+  portapapeles pasa a ser el destino. Solo en Markdown, un paso de
+  deshacer; con una selección de varias líneas o con corchetes, pita y no
+  hace nada. Lógica en `LinkInsert` (MarcusCore, 12 tests), gancho
+  `-MarcusDebugInsertLink`.
 - Prueba de sandbox para la Mac App Store (2026-11-21):
   `Resources/Marcus.entitlements` y `scripts/build-sandboxed.sh`, que
   produce `dist/Marcus-sandbox.app` firmado ad hoc con sandbox y el id
