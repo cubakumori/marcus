@@ -295,7 +295,9 @@ aquí solo lo que queda por delante.
   la cuenta de desarrollador
 - Camino a la 1.0 (acordado 2026-10-05): sandbox → cuenta de Apple
   Developer → comprobar Writing Tools; idiomas y Quick Look solo bajo
-  demanda; sin más candidatas de editor. La prueba de sandbox está hecha
+  demanda. Las funciones de editor siguen entrando cuando Ernesto las
+  propone (2026-12-06: retirado el límite «sin más candidatas antes de
+  la 1.0»). La prueba de sandbox está hecha
   (2026-11-21, tabla en «Candidatas»); siguiente: los marcadores por
   carpeta
 - Release automatizada por tag en CI: aplazada por Ernesto (2026-10-03).
@@ -501,8 +503,7 @@ aquí solo lo que queda por delante.
     AppKit sin WebKit; exportaciones y Compartir siguen desactivados en
     esos formatos
   - Sub/superíndices: comprometida como D17
-  - Insertar enlace (2026-11-29, excepción de Ernesto al «sin más
-    candidatas de editor»): sin hoja ni diálogo, sin des-envolver, sin
+  - Insertar enlace (2026-11-29): sin hoja ni diálogo, sin des-envolver, sin
     enlaces de referencia. Elegir un archivo con panel para un enlace
     relativo queda para después de los marcadores (toca el sandbox)
   - Envolver la selección (2026-10-04): sin comillas ni paréntesis (no son
