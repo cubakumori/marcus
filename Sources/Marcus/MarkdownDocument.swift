@@ -346,9 +346,10 @@ final class MarkdownDocument: NSDocument {
         }
     }
 
-    /// Writes the workbook and, with a window, tells the user about cells
-    /// left as text; `completion` gets the export (nil: no tables).
-    func writeXlsx(to url: URL, numbers: SpreadsheetNumber.Convention,
+    /// Writes the workbook and tells the user about cells left as text
+    /// (`reporting: false` for the verification hook: a sheet would hold
+    /// the app open); `completion` gets the export (nil: no tables).
+    func writeXlsx(to url: URL, numbers: SpreadsheetNumber.Convention, reporting: Bool = true,
                    completion: (@MainActor @Sendable (XlsxExport?) -> Void)? = nil) {
         let text = textStorage.string
         let options = XlsxExportOptions(numbers: numbers, tableName: L("Table"))
@@ -357,7 +358,7 @@ final class MarkdownDocument: NSDocument {
                 let export = MarkdownXlsxExporter.export(from: text, options: options)
                 try export?.data.write(to: url, options: .atomic)
                 await MainActor.run {
-                    self.reportXlsx(export)
+                    if reporting { self.reportXlsx(export) }
                     completion?(export)
                 }
             } catch {

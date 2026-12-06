@@ -104,7 +104,8 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
         // left as text and the alert the user would get.
         if let path = UserDefaults.standard.string(forKey: "MarcusDebugExportXlsx"), !debugXlsxExported {
             debugXlsxExported = true
-            document.writeXlsx(to: URL(fileURLWithPath: path), numbers: MarkdownDocument.xlsxNumbers) { export in
+            document.writeXlsx(to: URL(fileURLWithPath: path), numbers: MarkdownDocument.xlsxNumbers,
+                               reporting: false) { export in
                 let report = MarkdownDocument.xlsxReport(export)
                 let payload: [String: Any] = [
                     "sheets": export?.sheetNames ?? [],
