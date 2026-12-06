@@ -37,8 +37,9 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
   `-MarcusDebugAllowOpenedFolders`, y el estado de permisos en
   `-MarcusDebugDumpDocState`. Verificado con ellos en el bundle con
   sandbox (sin permiso, con la carpeta concedida, tras relanzar y desde
-  una subcarpeta; arranque 214 ms); el panel «Permitir…» de verdad queda
-  para la ronda manual.
+  una subcarpeta; arranque 214 ms) y, con el panel «Permitir…» de
+  verdad, en la ronda manual de Ernesto (2026-12-06, 22 pasos, todo
+  bien).
 
 ### Cambiado
 

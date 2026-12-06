@@ -300,8 +300,8 @@ aquí solo lo que queda por delante.
   propone (2026-12-06: retirado el límite «sin más candidatas antes de
   la 1.0»). La prueba de sandbox está hecha
   (2026-11-21, tabla en «Candidatas») y los marcadores por carpeta
-  también (2026-12-06, sin publicar); siguiente: la ronda manual de
-  Ernesto con `Marcus-sandbox.app` y la cuenta de Apple Developer
+  también (2026-12-06, sin publicar, con su ronda manual hecha);
+  siguiente: la cuenta de Apple Developer
 - Release automatizada por tag en CI: aplazada por Ernesto (2026-10-03).
   Desde 2026-10-04 las versiones nuevas llevan solo tag en GitHub, sin
   release ni `.dmg` (ver «Presentación» y DEPLOY)
@@ -394,9 +394,13 @@ aquí solo lo que queda por delante.
       el permiso (una imagen fuera de él vuelve a poner la franja).
       Sin denegaciones en el registro; arranque 214 ms con un marcador
       que resolver. Fuera de sandbox: `sandboxed: false`, sin franja
-    - Pendiente: la ronda manual de Ernesto (el panel solo lo pulsa una
-      persona; pasos en `dist/prueba-marcadores/PASOS-marcadores.md`)
-      y, con la firma definitiva, las acciones de Atajos
+    - Ronda manual de Ernesto hecha el 2026-12-06 con
+      `Marcus-sandbox.app` («todo OK», los 22 pasos): franja en los
+      temas, hoja al exportar e imprimir, panel «Permitir…», rechazo de
+      una carpeta que no contiene al documento, ⌘-clic a texto, PDF y
+      subcarpeta, permiso recordado al relanzar y «Olvidar carpetas
+      permitidas»
+    - Pendiente: con la firma definitiva, las acciones de Atajos
 - **Vista rápida (Quick Look)** (anotada 2026-10-03, idea tomada de
   MarkEdit): espacio en Finder sobre un `.md` lo muestra renderizado.
   Extensión de Quick Look nativa que reutiliza `MarkdownPreviewRenderer`;
