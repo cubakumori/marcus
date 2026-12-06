@@ -16,6 +16,21 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tamaño real" } }
       }
     },
+    "Allow" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitir" } }
+      }
+    },
+    "Allow access to the document's folder to include them, or go on without them: each image will be replaced by its description." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permite el acceso a la carpeta del documento para incluirlas, o continúa sin ellas: cada imagen se sustituirá por su descripción." } }
+      }
+    },
+    "Allow…" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitir…" } }
+      }
+    },
     "Appearance" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Apariencia" } }
@@ -54,6 +69,26 @@
     "Check spelling while typing" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobar la ortografía al escribir" } }
+      }
+    },
+    "Choose the folder with this document's images, so Marcus can include them." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige la carpeta con las imágenes de este documento para que Marcus pueda incluirlas." } }
+      }
+    },
+    "Choose the folder with this document's images, so Marcus can show them." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige la carpeta con las imágenes de este documento para que Marcus pueda mostrarlas." } }
+      }
+    },
+    "Choose this document's folder, so Marcus can open “%@”." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige la carpeta de este documento para que Marcus pueda abrir «%@»." } }
+      }
+    },
+    "Choose “%@”, where the document is, or a folder that contains it." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige «%@», donde está el documento, o una carpeta que la contenga." } }
       }
     },
     "Clear Menu" : {
@@ -156,6 +191,11 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Exportar y compartir" } }
       }
     },
+    "Export Without Images" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Exportar sin imágenes" } }
+      }
+    },
     "File" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Archivo" } }
@@ -184,6 +224,16 @@
     "Find…" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar…" } }
+      }
+    },
+    "Folders:" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Carpetas:" } }
+      }
+    },
+    "Forget Allowed Folders" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Olvidar carpetas permitidas" } }
       }
     },
     "Format" : {
@@ -261,6 +311,21 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Copiar tabla" } }
       }
     },
+    "Marcus doesn't have permission to read this document's images" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Marcus no tiene permiso para leer las imágenes de este documento" } }
+      }
+    },
+    "Marcus needs permission to show the images in this folder." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Marcus necesita permiso para mostrar las imágenes de esta carpeta." } }
+      }
+    },
+    "Marcus will ask again when it needs a folder to show images or open links." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Marcus volverá a preguntar cuando necesite una carpeta para mostrar imágenes o abrir enlaces." } }
+      }
+    },
     "Numbers:" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Números:" } }
@@ -281,9 +346,19 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Como texto, sin cambios" } }
       }
     },
+    "Print Without Images" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Imprimir sin imágenes" } }
+      }
+    },
     "Table" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tabla" } }
+      }
+    },
+    "That folder doesn't contain this document" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esa carpeta no contiene este documento" } }
       }
     },
     "This document has no tables" : {

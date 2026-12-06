@@ -8,6 +8,12 @@
 	<string>Acerca de Marcus</string>
 	<key>Actual Size</key>
 	<string>Tamaño real</string>
+	<key>Allow</key>
+	<string>Permitir</string>
+	<key>Allow access to the document's folder to include them, or go on without them: each image will be replaced by its description.</key>
+	<string>Permite el acceso a la carpeta del documento para incluirlas, o continúa sin ellas: cada imagen se sustituirá por su descripción.</string>
+	<key>Allow…</key>
+	<string>Permitir…</string>
 	<key>Appearance</key>
 	<string>Apariencia</string>
 	<key>As text, unchanged</key>
@@ -28,6 +34,14 @@
 	<string>Comprobar ortografía mientras se escribe</string>
 	<key>Check spelling while typing</key>
 	<string>Comprobar la ortografía al escribir</string>
+	<key>Choose the folder with this document's images, so Marcus can include them.</key>
+	<string>Elige la carpeta con las imágenes de este documento para que Marcus pueda incluirlas.</string>
+	<key>Choose the folder with this document's images, so Marcus can show them.</key>
+	<string>Elige la carpeta con las imágenes de este documento para que Marcus pueda mostrarlas.</string>
+	<key>Choose this document's folder, so Marcus can open “%@”.</key>
+	<string>Elige la carpeta de este documento para que Marcus pueda abrir «%@».</string>
+	<key>Choose “%@”, where the document is, or a folder that contains it.</key>
+	<string>Elige «%@», donde está el documento, o una carpeta que la contenga.</string>
 	<key>Clear Menu</key>
 	<string>Vaciar menú</string>
 	<key>Close</key>
@@ -72,6 +86,8 @@
 	<string>Editor</string>
 	<key>Editor theme:</key>
 	<string>Tema del editor:</string>
+	<key>Export Without Images</key>
+	<string>Exportar sin imágenes</string>
 	<key>Export and Share</key>
 	<string>Exportar y compartir</string>
 	<key>Export as Excel writes one sheet per Markdown table, and found none. Nothing was saved.</key>
@@ -98,6 +114,10 @@
 	<string>Buscar y reemplazar…</string>
 	<key>Find…</key>
 	<string>Buscar…</string>
+	<key>Folders:</key>
+	<string>Carpetas:</string>
+	<key>Forget Allowed Folders</key>
+	<string>Olvidar carpetas permitidas</string>
 	<key>Format</key>
 	<string>Formato</string>
 	<key>Format Table</key>
@@ -156,8 +176,14 @@
 	<string>Marcus no ha recibido ningún archivo.</string>
 	<key>Marcus didn't receive any text.</key>
 	<string>Marcus no ha recibido ningún texto.</string>
+	<key>Marcus doesn't have permission to read this document's images</key>
+	<string>Marcus no tiene permiso para leer las imágenes de este documento</string>
 	<key>Marcus is outside the Applications folder</key>
 	<string>Marcus está fuera de la carpeta Aplicaciones</string>
+	<key>Marcus needs permission to show the images in this folder.</key>
+	<string>Marcus necesita permiso para mostrar las imágenes de esta carpeta.</string>
+	<key>Marcus will ask again when it needs a folder to show images or open links.</key>
+	<string>Marcus volverá a preguntar cuando necesite una carpeta para mostrar imágenes o abrir enlaces.</string>
 	<key>Marcus will open it as soon as it has arrived.</key>
 	<string>Marcus lo abrirá en cuanto haya llegado.</string>
 	<key>Markdown</key>
@@ -202,6 +228,8 @@
 	<string>Vista previa oculta</string>
 	<key>Preview shown</key>
 	<string>Vista previa visible</string>
+	<key>Print Without Images</key>
+	<string>Imprimir sin imágenes</string>
 	<key>Print…</key>
 	<string>Imprimir…</string>
 	<key>Quit Marcus</key>
@@ -272,6 +300,8 @@
 	<string>Tabla</string>
 	<key>Tables</key>
 	<string>Tablas</string>
+	<key>That folder doesn't contain this document</key>
+	<string>Esa carpeta no contiene este documento</string>
 	<key>Theme</key>
 	<string>Tema</string>
 	<key>They do not fit the number format you chose, so they were exported as text and nothing was changed:</key>

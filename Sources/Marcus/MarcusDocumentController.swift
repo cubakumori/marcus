@@ -37,6 +37,16 @@ final class MarcusDocumentController: NSDocumentController {
         withContentsOf url: URL, display displayDocument: Bool,
         completionHandler: @escaping (NSDocument?, Bool, Error?) -> Void
     ) {
+        // Verification hook for the sandbox (`-MarcusDebugAllowOpenedFolders
+        // YES`): a folder handed over by Launch Services (`open -a Marcus
+        // doc.md folder/`) is taken as granted, standing in for the open
+        // panel that only a person can press.
+        if FolderPermissions.isSandboxed, url.hasDirectoryPath,
+           UserDefaults.standard.bool(forKey: "MarcusDebugAllowOpenedFolders") {
+            FolderPermissions.shared.adopt(url)
+            completionHandler(nil, false, CocoaError(.userCancelled))
+            return
+        }
         afterDownload(of: url, completionHandler) { completion in
             super.openDocument(withContentsOf: url, display: displayDocument, completionHandler: completion)
         }

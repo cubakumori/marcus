@@ -138,6 +138,15 @@ final class MarkdownDocument: NSDocument {
             }
         }
         addWindowController(NSWindowController(window: window))
+        // Sandbox: a folder the user allowed before comes back with the
+        // document (a no-op outside it, and when nothing was ever allowed).
+        FolderPermissions.shared.sync(including: fileURL)
+    }
+
+    /// The last document of a folder closing lets go of the folder.
+    override func close() {
+        super.close()
+        FolderPermissions.shared.sync()
     }
 
     /// The type follows the file (D15). A document opened from `foo.html`
@@ -202,6 +211,10 @@ final class MarkdownDocument: NSDocument {
     // MARK: - Export
 
     @objc func exportAsHTML(_ sender: Any?) {
+        afterImagePermission(.export) { self.chooseHTMLFile() }
+    }
+
+    private func chooseHTMLFile() {
         guard let window = windowForSheet else { return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.html]
@@ -228,6 +241,10 @@ final class MarkdownDocument: NSDocument {
     }
 
     @objc func exportAsPDF(_ sender: Any?) {
+        afterImagePermission(.export) { self.choosePDFFile() }
+    }
+
+    private func choosePDFFile() {
         guard let window = windowForSheet else { return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.pdf]
@@ -270,6 +287,10 @@ final class MarkdownDocument: NSDocument {
     /// `MarkdownDocxExporter` — Word's named styles, real links, embedded
     /// images, lists and tables; the fixed paper look, like the RTF.
     @objc func exportAsDocx(_ sender: Any?) {
+        afterImagePermission(.export) { self.chooseDocxFile() }
+    }
+
+    private func chooseDocxFile() {
         guard let window = windowForSheet else { return }
         let panel = NSSavePanel()
         // No `UTType.docx` constant in the SDK; the identifier is Word's own.
@@ -396,7 +417,7 @@ final class MarkdownDocument: NSDocument {
     }
 
     override func printDocument(_ sender: Any?) {
-        runPrintJob(.printPanel)
+        afterImagePermission(.print) { self.runPrintJob(.printPanel) }
     }
 
     func runPrintJob(_ destination: MarkdownPrinter.Destination, completion: ((Bool) -> Void)? = nil) {
@@ -431,6 +452,10 @@ final class MarkdownDocument: NSDocument {
     /// our own. The file is written to a temporary folder under the
     /// document's own name, so the recipient gets `Notes.pdf`, not a UUID.
     @objc func shareAsHTML(_ sender: Any?) {
+        afterImagePermission(.export) { self.shareHTMLFile() }
+    }
+
+    private func shareHTMLFile() {
         guard windowForSheet != nil else { return }
         let text = textStorage.string
         let options = htmlExportOptions
@@ -451,6 +476,10 @@ final class MarkdownDocument: NSDocument {
     }
 
     @objc func shareAsPDF(_ sender: Any?) {
+        afterImagePermission(.export) { self.sharePDFFile() }
+    }
+
+    private func sharePDFFile() {
         guard windowForSheet != nil else { return }
         do {
             let url = try shareFileURL(pathExtension: "pdf")
@@ -474,6 +503,10 @@ final class MarkdownDocument: NSDocument {
     }
 
     @objc func shareAsDocx(_ sender: Any?) {
+        afterImagePermission(.export) { self.shareDocxFile() }
+    }
+
+    private func shareDocxFile() {
         guard windowForSheet != nil else { return }
         do {
             let url = try shareFileURL(pathExtension: "docx")

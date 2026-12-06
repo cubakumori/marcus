@@ -68,13 +68,71 @@ final class PreviewViewController: NSViewController {
             badge.alphaValue = 0.8
             badge.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(badge)
+            let top = badge.topAnchor.constraint(equalTo: view.topAnchor, constant: 12)
             NSLayoutConstraint.activate([
-                badge.topAnchor.constraint(equalTo: view.topAnchor, constant: 12),
+                top,
                 badge.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -18),
             ])
+            modeBadgeTop = top
             modeBadge = badge
+            view.needsLayout = true
         }
         badge.contentTintColor = tint
+    }
+
+    // MARK: - Folder permission strip (sandbox)
+
+    private var permissionStrip: PermissionStrip?
+    private var modeBadgeTop: NSLayoutConstraint?
+    /// Only once a strip has existed: until then the layout is untouched.
+    private var managesScrollFrame = false
+
+    /// The strip above the preview that offers the folder permission when
+    /// images cannot be read in the sandbox (`FolderPermissions`). Built
+    /// the first time it is needed: outside the sandbox it never exists
+    /// and the preview's layout is the one it always had.
+    func setPermissionStrip(visible: Bool, palette: EditorPalette, onAllow: @escaping () -> Void) {
+        _ = view
+        guard visible else {
+            guard let strip = permissionStrip else { return }
+            strip.removeFromSuperview()
+            permissionStrip = nil
+            view.needsLayout = true
+            return
+        }
+        let strip: PermissionStrip
+        if let existing = permissionStrip {
+            strip = existing
+        } else {
+            strip = PermissionStrip()
+            strip.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(strip)
+            NSLayoutConstraint.activate([
+                strip.topAnchor.constraint(equalTo: view.topAnchor),
+                strip.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                strip.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            ])
+            permissionStrip = strip
+            managesScrollFrame = true
+            view.needsLayout = true
+        }
+        strip.onAllow = onAllow
+        strip.apply(palette)
+    }
+
+    /// For `-MarcusDebugDumpDocState`.
+    var debugPermissionStripVisible: Bool { permissionStrip != nil }
+
+    /// The scroll view keeps its autoresizing frame; with the strip up it
+    /// gives the strip's height (which follows the wrapping of its text)
+    /// and the full-window badge steps down below it.
+    override func viewDidLayout() {
+        super.viewDidLayout()
+        guard managesScrollFrame else { return }
+        let stripHeight = permissionStrip?.frame.height ?? 0
+        let target = NSRect(x: 0, y: 0, width: view.bounds.width, height: max(0, view.bounds.height - stripHeight))
+        if scrollView.frame != target { scrollView.frame = target }
+        if let modeBadgeTop, modeBadgeTop.constant != 12 + stripHeight { modeBadgeTop.constant = 12 + stripHeight }
     }
 
     func show(_ rendered: NSAttributedString) {
@@ -145,5 +203,70 @@ final class PreviewViewController: NSViewController {
         let maxY = max(0, (scrollView.documentView?.frame.height ?? 0) - clipView.bounds.height)
         clipView.animator().setBoundsOrigin(NSPoint(x: 0, y: max(0, min(top, maxY))))
         scrollView.reflectScrolledClipView(clipView)
+    }
+}
+
+/// «Marcus needs permission to show the images in this folder · Allow…»,
+/// across the top of the preview, in the editor theme's inks. A strip and
+/// not a dialog: nothing interrupts, and the preview below stays readable
+/// with the images' names in their place.
+private final class PermissionStrip: NSView {
+
+    var onAllow: (() -> Void)?
+
+    private let label = NSTextField(wrappingLabelWithString:
+        L("Marcus needs permission to show the images in this folder."))
+    private var background = NSColor.windowBackgroundColor
+    private var wash = NSColor.quaternarySystemFill
+    private var rule = NSColor.separatorColor
+
+    init() {
+        super.init(frame: .zero)
+        label.font = .systemFont(ofSize: DynamicType.scaled(NSFont.smallSystemFontSize))
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        let button = NSButton(title: L("Allow…"), target: self, action: #selector(allow(_:)))
+        button.bezelStyle = .rounded
+        button.controlSize = .small
+        button.setContentHuggingPriority(.required, for: .horizontal)
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
+        let row = NSStackView(views: [label, button])
+        row.orientation = .horizontal
+        row.alignment = .centerY
+        row.spacing = 12
+        row.edgeInsets = NSEdgeInsets(top: 8, left: 24, bottom: 9, right: 16)
+        row.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(row)
+        NSLayoutConstraint.activate([
+            row.topAnchor.constraint(equalTo: topAnchor),
+            row.bottomAnchor.constraint(equalTo: bottomAnchor),
+            row.leadingAnchor.constraint(equalTo: leadingAnchor),
+            row.trailingAnchor.constraint(equalTo: trailingAnchor),
+        ])
+        // VoiceOver meets it as one group before the preview's text.
+        setAccessibilityElement(true)
+        setAccessibilityRole(.group)
+        setAccessibilityLabel(label.stringValue)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    func apply(_ palette: EditorPalette) {
+        background = palette.background
+        wash = palette.preview.codeBackground
+        rule = palette.preview.tertiaryText
+        label.textColor = palette.preview.text
+        needsDisplay = true
+    }
+
+    @objc private func allow(_ sender: Any?) { onAllow?() }
+
+    override func draw(_ dirtyRect: NSRect) {
+        background.setFill()
+        bounds.fill()
+        wash.setFill()
+        bounds.fill(using: .sourceOver)
+        rule.setFill()
+        NSRect(x: 0, y: 0, width: bounds.width, height: 1).fill(using: .sourceOver)
     }
 }

@@ -25,6 +25,8 @@ struct SettingsView: View {
     private let spellingChoices = SpellingLanguage.choices
     @AppStorage(WindowTabbing.openInTabsKey) private var openInTabs = false
     @AppStorage(OpenAnyText.defaultsKey) private var openAnyText = false
+    /// Sandbox only: whether there is any folder permission to forget.
+    @State private var hasAllowedFolders = FolderPermissions.shared.hasStoredFolders
 
     var body: some View {
         Form {
@@ -62,6 +64,28 @@ struct SettingsView: View {
                     Toggle(L("Wrap the selection when typing * _ ` ~ ["), isOn: $wrapSelection)
                     Toggle(L("Open documents in tabs"), isOn: $openInTabs)
                     Toggle(L("Open any text file"), isOn: $openAnyText)
+                }
+            }
+
+            // The App Store build asks for a document's folder to show its
+            // images and follow its links; this takes every answer back.
+            // No list: the folders are the user's business, not a setting.
+            if FolderPermissions.isSandboxed {
+                LabeledContent(L("Folders:")) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Button(L("Forget Allowed Folders")) {
+                            FolderPermissions.shared.forgetAll()
+                            hasAllowedFolders = false
+                        }
+                        .disabled(!hasAllowedFolders)
+                        Text(L("Marcus will ask again when it needs a folder to show images or open links."))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: FolderPermissions.didChange)) { _ in
+                    hasAllowedFolders = FolderPermissions.shared.hasStoredFolders
                 }
             }
         }

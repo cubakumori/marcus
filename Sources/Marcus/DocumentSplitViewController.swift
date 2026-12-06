@@ -62,6 +62,20 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
             name: UserDefaults.didChangeNotification,
             object: UserDefaults.standard
         )
+        // A folder granted from another window, or forgotten in Settings:
+        // the images of this one may have come within reach, or left.
+        if FolderPermissions.isSandboxed {
+            NotificationCenter.default.addObserver(
+                self,
+                selector: #selector(folderPermissionsDidChange(_:)),
+                name: FolderPermissions.didChange,
+                object: nil
+            )
+        }
+    }
+
+    @objc private func folderPermissionsDidChange(_ notification: Notification) {
+        scheduleRender(afterDelay: 0)
     }
 
     override func viewDidAppear() {
@@ -71,7 +85,12 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
         updateModeIndicator()
         if fileURLObservation == nil {
             fileURLObservation = document.observe(\.fileURL) { [weak self] _, _ in
-                Task { @MainActor in self?.updateModeIndicator() }
+                Task { @MainActor in
+                    self?.updateModeIndicator()
+                    // Save As may have moved the document to another folder.
+                    FolderPermissions.shared.sync()
+                    self?.scheduleRender(afterDelay: 0)
+                }
             }
         }
         // Testability hook: `Marcus doc.md -MarcusDebugShowPreview YES` opens
@@ -347,6 +366,16 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
                 }
             }
         }
+        // ⌘-clicks a link target 1 s in, without the mouse and without the
+        // permission panel (what it would have asked for lands in the
+        // dump's `permissions.lastRequest`): `-MarcusDebugOpenLink otro.md`.
+        if let target = UserDefaults.standard.string(forKey: "MarcusDebugOpenLink"), !debugLinkOpened {
+            debugLinkOpened = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                FolderPermissions.shared.debugSuppressPanel = true
+                self?.debugOpenLink(target)
+            }
+        }
         // Dumps the document's identity as JSON after 2 s — format
         // classification, subtitle and count bar (Fase 6), asserted by
         // automated checks without a screenshot.
@@ -380,6 +409,7 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
                     "\"windowIsKey\": \(self.view.window?.isKeyWindow ?? false), " +
                     "\"tabSelected\": \(self.view.window.map { $0.tabGroup?.selectedWindow === $0 } ?? false), " +
                     "\"tabCount\": \(self.view.window?.tabGroup?.windows.count ?? 0), " +
+                    "\"permissions\": \(self.debugPermissionsJSON()), " +
                     "\"previewText\": \"\(self.previewController?.debugPreviewText ?? "(preview not shown)")\"}"
                 try? json.write(toFile: path, atomically: true, encoding: .utf8)
             }
@@ -441,6 +471,22 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
         }
     }
 
+    /// Folder permission state for `-MarcusDebugDumpDocState`: the grants
+    /// stored and held, the images of this document out of reach, whether
+    /// the strip is up, whether an export would ask first, and the open
+    /// documents (for the ⌘-click hook).
+    private func debugPermissionsJSON() -> String {
+        var state = FolderPermissions.shared.debugState
+        state["blockedImages"] = blockedImages.map(\.lastPathComponent)
+        state["strip"] = previewController?.debugPermissionStripVisible ?? false
+        state["exportWouldAsk"] = !document.imagesBlockedForExport().isEmpty
+        state["documents"] = NSDocumentController.shared.documents.map { $0.displayName ?? "" }
+        state["sheet"] = view.window?.attachedSheet.map { String(describing: type(of: $0)) } ?? ""
+        let data = try? JSONSerialization.data(withJSONObject: state, options: [.sortedKeys])
+        return data.flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+    }
+
+    private var debugLinkOpened = false
     private var debugPDFExported = false
     private var debugXlsxExported = false
     private var debugTableCopied = false
@@ -882,6 +928,7 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
         guard document.format.supportsMarkdown else {
             previewController?.show(honestPreviewMessage())
             lastAnchors = []
+            updatePermissionStrip(unloadedImages: [])
             return
         }
         let text = document.textStorage.string
@@ -898,7 +945,35 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
                 guard let self, generation == self.renderGeneration else { return }
                 self.previewController?.show(rendered.string)
                 self.lastAnchors = rendered.anchors
+                self.updatePermissionStrip(unloadedImages: rendered.unloadedImages)
             }
         }
+    }
+
+    // MARK: - Folder permission (sandbox)
+
+    /// Images the last render could not read for lack of permission.
+    private var blockedImages: [URL] = []
+
+    /// In the sandbox, images out of reach put a strip over the preview
+    /// offering the folder permission — never a dialog nobody asked for.
+    /// Outside the sandbox nothing is ever blocked and no strip exists.
+    private func updatePermissionStrip(unloadedImages: [URL]) {
+        guard FolderPermissions.isSandboxed else { return }
+        blockedImages = FolderPermissions.shared.blocked(unloadedImages)
+        let folder = FolderAccess.folderToRequest(
+            documentFolder: document.fileURL?.deletingLastPathComponent().path,
+            blocked: blockedImages.map(\.path))
+        previewController?.setPermissionStrip(visible: folder != nil, palette: EditorTheme.current.palette) { [weak self] in
+            guard let self else { return }
+            // Granting posts FolderPermissions.didChange, which renders again.
+            self.document.requestFolderPermission(
+                message: L("Choose the folder with this document's images, so Marcus can show them."))
+        }
+    }
+
+    /// ⌘-click on a link, from the verification hook.
+    func debugOpenLink(_ target: String) {
+        editorController.open(linkTarget: target)
     }
 }

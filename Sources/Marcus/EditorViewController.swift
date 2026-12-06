@@ -302,12 +302,7 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, @preconc
             self.insertImages(files, replacing: range)
             return true
         }
-        textView.openLink = { [weak self] target in
-            guard let self else { return }
-            let base = self.document.fileURL?.deletingLastPathComponent()
-            guard let url = LinkDestination.url(target, relativeTo: base) else { return }
-            NSWorkspace.shared.open(url)
-        }
+        textView.openLink = { [weak self] target in self?.open(linkTarget: target) }
 
         let scrollView = NSScrollView()
         scrollView.documentView = textView
@@ -631,6 +626,19 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, @preconc
             }
         }
         return true
+    }
+
+    /// ⌘-click on a link. Web links and, outside the sandbox, everything
+    /// else go to the system as always. In the sandbox a link to a local
+    /// file takes the folder permission, so the document handles it.
+    func open(linkTarget target: String) {
+        let base = document.fileURL?.deletingLastPathComponent()
+        guard let url = LinkDestination.url(target, relativeTo: base) else { return }
+        guard FolderPermissions.isSandboxed, url.isFileURL, !target.hasPrefix("#") else {
+            NSWorkspace.shared.open(url)
+            return
+        }
+        document.openLocalLink(url)
     }
 
     /// Copies the selection — or the whole document if there is none — to
