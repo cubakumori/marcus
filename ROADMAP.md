@@ -295,17 +295,17 @@ aquí solo lo que queda por delante.
 - Las acciones de Atajos (v0.13.0) no pueden ejecutarse con la firma ad
   hoc (ver «Candidatas», decisiones heredadas): se probarán de verdad con
   la cuenta de desarrollador
-- Camino a la 1.0 (acordado 2026-10-05): sandbox → cuenta de Apple
-  Developer → comprobar Writing Tools; idiomas y Quick Look solo bajo
-  demanda. Las funciones de editor siguen entrando cuando Ernesto las
+- Camino a la 1.0 (acordado 2026-10-05, Writing Tools retirado de él
+  el 2026-12-06): sandbox → cuenta de Apple Developer; Writing Tools,
+  idiomas y Quick Look solo bajo demanda. Las funciones de editor siguen entrando cuando Ernesto las
   propone (2026-12-06: retirado el límite «sin más candidatas antes de
   la 1.0»). La prueba de sandbox está hecha
   (2026-11-21, tabla en «Candidatas») y los marcadores por carpeta
   también (v0.15.0, con su ronda manual hecha). Siguiente: la cuenta
   de Apple Developer, que Ernesto aún no ha dado de alta (2026-12-06).
   Comprobar Writing Tools queda aplazado (2026-12-06, ver «Candidatas»):
-  no es comprobable en este Mac sin Apple Intelligence; queda por
-  decidir si la 1.0 espera a esa comprobación
+  no es comprobable en este Mac sin Apple Intelligence, y sale del
+  camino a la 1.0, que no la espera (decidido por Ernesto, 2026-12-06)
 - Release automatizada por tag en CI: aplazada por Ernesto (2026-10-03).
   Desde 2026-10-04 las versiones nuevas llevan solo tag en GitHub, sin
   release ni `.dmg` (ver «Presentación» y DEPLOY)
@@ -470,7 +470,8 @@ aquí solo lo que queda por delante.
   AppKit las da casi gratis en un `NSTextView`. **Aplazada por Ernesto
   el 2026-12-06**: no es comprobable en su Mac, que no tiene Apple
   Intelligence activado, y no se programan protecciones a ciegas. Se
-  retoma cuando haya un Mac con Apple Intelligence. Ya mirado, para no
+  retoma cuando haya un Mac con Apple Intelligence; la 1.0 no espera a
+  esta comprobación (decidido el 2026-12-06). Ya mirado, para no
   repetirlo:
   - Quien tiene Apple Intelligence ya ve Writing Tools en el editor
     (clic derecho sobre una selección): Marcus no configura nada, rige
