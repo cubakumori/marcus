@@ -108,6 +108,11 @@ celdas según ellos y completa las filas cortas con celdas vacías. Es una
 sola operación: ⌘Z la deshace de golpe. Una tabla ya alineada se queda
 como está.
 
+Para sacar las tablas a una hoja de cálculo, Formato → Copiar tabla
+(también con clic derecho dentro de la tabla) copia una, y Archivo →
+Exportar como Excel… las exporta todas; los detalles, en «Exportar y
+compartir».
+
 ### Enlaces
 
 Un [enlace](https://example.com) se abre con ⌘-clic — el clic normal lo

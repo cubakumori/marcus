@@ -97,6 +97,10 @@ right-click) evens out every column, keeps the alignment colons of the second ro
 rows with empty cells. It is one operation: ⌘Z undoes it in one go. An
 already aligned table is left as it is.
 
+To take tables to a spreadsheet, Format → Copy Table (also on right-click
+inside the table) copies one, and File → Export as Excel… exports them
+all; the details are under "Export and share".
+
 ### Links
 
 A [link](https://example.com) opens with ⌘-click — a plain click edits

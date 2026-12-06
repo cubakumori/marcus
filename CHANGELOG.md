@@ -28,6 +28,11 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
   por tabuladores y como tabla HTML, para pegarla en celdas en Excel o
   Numbers y como tabla en Notas, Mail o Word. Gancho
   `-MarcusDebugCopyTable`.
+- Verificación de las tres funciones nuevas: ganchos con documentos
+  scratch (enlace: cinco casos; Excel: las tres lecturas de números, zip
+  y XML válidos, Vista rápida) y rondas manuales de Ernesto con el bundle
+  (enlace, 2026-11-29; Excel abre el `.xlsx` sin reparación, suma, y el
+  pegado cae en celdas y como tabla en Notas, 2026-12-06).
 - Formato → Insertar enlace (⌘K, también con clic derecho en el editor,
   junto a imagen y tabla): escribe `[texto](url)` sin diálogos y deja
   seleccionado lo que falta. Con texto seleccionado, lo convierte en el

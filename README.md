@@ -173,7 +173,7 @@ findings are in the ROADMAP.
 
 ```
 Sources/MarcusCore/      Pure, testable logic (Markdown scanner, outline, document format…) — no AppKit
-Sources/MarcusPreview/   Preview renderer (swift-markdown AST → NSAttributedString)
+Sources/MarcusPreview/   Preview renderer (swift-markdown AST → NSAttributedString) and the HTML, RTF, Word and Excel writers
 Sources/Marcus/          The app: document, editor, highlighter, preview, menus
 Tests/                   Unit, property, and performance tests
 .github/workflows/       CI: swift build + swift test on every push
