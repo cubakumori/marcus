@@ -8,6 +8,18 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ## [Sin publicar]
 
+## [0.14.0] - 2026-12-06
+
+Las tablas salen de Marcus y los enlaces se escriben solos: Exportar
+como Excel lleva todas las tablas del documento a un `.xlsx`, una hoja
+por tabla, preguntando cómo leer los números para no adivinar ninguno;
+Copiar tabla deja una lista para pegar en una hoja de cálculo o en
+Notas; e Insertar enlace (⌘K) escribe `[texto](url)` con lo que falta
+seleccionado. Por dentro, la primera prueba de la app en sandbox, camino
+de la Mac App Store. Solo tag en GitHub. Arranque: sin cambios en el
+camino de arranque desde la última medición sobre el bundle (2026-11-21,
+161–248 ms); presupuestos de rendimiento en release, en verde.
+
 ### Añadido
 
 - Archivo → Exportar como Excel… (propuesta de Ernesto, 2026-12-06):
