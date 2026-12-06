@@ -56,8 +56,9 @@ identificador `com.cubakumori.marcus.test`, de modo que su contenedor
 (`~/Library/Containers/com.cubakumori.marcus.test`), sus preferencias y
 su estado no tocan los del Marcus real. No es distribuible: sirve para
 medir qué funciona dentro del sandbox antes de la App Store. Qué se
-midió, cómo y qué falta (marcadores por carpeta), en el ROADMAP,
-«Candidatas».
+midió y cómo, en el ROADMAP, «Candidatas». Solo en este bundle actúan
+los permisos de carpeta (franja «Permitir…» de la vista previa, hoja
+previa al exportar, ⌘-clic relativo): fuera de sandbox son no-op.
 
 Además del binario, el script mete en el `.app` lo que solo existe como
 bundle: los `.lproj` de `Resources/` (títulos de Servicios y cadenas de

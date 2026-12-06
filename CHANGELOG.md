@@ -8,6 +8,46 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ## [Sin publicar]
 
+### Añadido
+
+- Permiso de carpeta para la versión con sandbox (Mac App Store), con el
+  alcance aceptado por Ernesto el 2026-11-21. En sandbox macOS solo
+  entrega a Marcus el documento que se abre; las imágenes vecinas y los
+  archivos enlazados necesitan la carpeta, y Marcus la pide solo cuando
+  hace falta, nunca al abrir:
+  - una franja sobre la vista previa («Marcus necesita permiso para
+    mostrar las imágenes de esta carpeta» · Permitir…) cuando no puede
+    leer una imagen que existe; abre un panel ya situado en la carpeta
+    del documento. Se puede subir y elegir una carpeta que la contenga
+    (para `../imagenes`); una que no la contenga se rechaza con un aviso;
+  - una hoja antes de exportar a HTML, PDF o Word, imprimir o compartir
+    un documento con imágenes fuera de alcance: «Permitir…», «Exportar
+    sin imágenes» (o «Imprimir sin imágenes») y «Cancelar»;
+  - al hacer ⌘-clic en un enlace a un archivo local. Con permiso, lo que
+    es texto se abre en Marcus y lo demás lo abre el sistema.
+
+  El permiso se guarda como marcador con ámbito de seguridad en las
+  preferencias, por ruta de carpeta; vale para las subcarpetas, vuelve
+  solo al abrir un documento de esa carpeta, se renueva si el sistema lo
+  da por caducado y se retiene únicamente mientras haya abierto algún
+  documento de ella. Ajustes → «Olvidar carpetas permitidas» (solo en
+  sandbox, sin lista) los retira todos. Lógica de rutas en `FolderAccess`
+  (MarcusCore); `MarkdownImageReferences` y las imágenes no cargadas del
+  render en MarcusPreview. Ganchos `-MarcusDebugOpenLink` y
+  `-MarcusDebugAllowOpenedFolders`, y el estado de permisos en
+  `-MarcusDebugDumpDocState`.
+
+### Cambiado
+
+- En sandbox no se ofrece «Mover a Aplicaciones» (la App Store instala
+  donde debe, y la app no puede escribir allí) y la acción de Atajos
+  «Crear documento» pide la carpeta cuando no se le da, en vez de
+  escribir en la carpeta Documentos del contenedor, que el usuario no
+  ve.
+- Fuera de sandbox —el Marcus construido desde el código— nada de lo
+  anterior actúa: las imágenes se leen y los enlaces se abren como
+  siempre.
+
 ## [0.14.0] - 2026-12-06
 
 Las tablas salen de Marcus y los enlaces se escriben solos: Exportar

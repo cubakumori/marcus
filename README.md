@@ -116,6 +116,15 @@ other text format as honest plain text. Nothing else.
   system's App Intents broker rejects ad-hoc signed processes
   ("requiresValidatedBundle"), so the actions show up but do not run in a
   locally built copy. They will in the App Store build.
+- Sandbox-ready for the Mac App Store: there, macOS only hands Marcus the
+  document you open, so the images next to it and the files its links
+  point at need the document's folder. Marcus asks for it only when
+  needed — a strip over the preview ("Allow…"), a sheet before an export,
+  print or share that would lose its images, or on ⌘-click on a relative
+  link — remembers it as a security-scoped bookmark that covers
+  subfolders, and holds it only while a document of that folder is open.
+  Settings → Forget Allowed Folders takes it all back. Built from source
+  (no sandbox) none of this exists: files are simply read.
 - AppleScript: the Standard Suite (documents, windows, open, close, save,
   print) plus the document's `text` property, readable and settable —
   for Hazel, Keyboard Maestro, Alfred, Raycast and JXA. Dictionary in
@@ -166,8 +175,8 @@ scripts/build-dmg.sh
 
 `scripts/build-sandboxed.sh` builds a test-only `dist/Marcus-sandbox.app`
 signed with the App Sandbox entitlements (`Resources/Marcus.entitlements`)
-and its own bundle id, to check what the Mac App Store version needs; the
-findings are in the ROADMAP.
+and its own bundle id, to check what the Mac App Store version needs and
+to try the folder permissions; the findings are in the ROADMAP.
 
 ## Project layout
 
