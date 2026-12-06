@@ -94,6 +94,7 @@ enum MainMenu {
         menu.addItem(item(L("Export as PDF…"), #selector(MarkdownDocument.exportAsPDF(_:)), ""))
         menu.addItem(item(L("Export as RTF…"), #selector(MarkdownDocument.exportAsRTF(_:)), ""))
         menu.addItem(item(L("Export as Word…"), #selector(MarkdownDocument.exportAsDocx(_:)), ""))
+        menu.addItem(item(L("Export as Excel…"), #selector(MarkdownDocument.exportAsXlsx(_:)), ""))
         menu.addItem(.separator())
         // The system share sheet with the exported file (ROADMAP, tras
         // v0.8.0 punto 2); the document decides the format and anchors it.
@@ -168,6 +169,7 @@ enum MainMenu {
         menu.addItem(.separator())
         menu.addItem(item(L("Insert Table…"), #selector(EditorViewController.insertMarkdownTable(_:)), "t", [.command, .option]))
         menu.addItem(item(L("Format Table"), #selector(EditorViewController.formatTable(_:)), "t", [.control, .command]))
+        menu.addItem(item(L("Copy Table"), #selector(EditorViewController.copyTable(_:)), ""))
         return menu
     }
 

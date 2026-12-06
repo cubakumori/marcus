@@ -85,6 +85,13 @@ other text format as honest plain text. Nothing else.
   bullet, numbered and task lists as Word numbering; tables with a
   repeating header row; shaded monospaced code. Fixed light page, like
   the RTF.
+- Export as Excel (File → Export as Excel…): every table of the document
+  in one `.xlsx`, a sheet per table named after the heading above it,
+  written by the same hand-made OOXML path as the Word export. The save
+  panel asks how to read numbers (decimal comma, decimal point, or as
+  text); cells that look numeric but do not fit the choice go out as text
+  and are reported. Format → Copy Table (also on right-click) puts the
+  table under the caret on the clipboard as tab-separated text and HTML.
 - Share (File → Share): the exported HTML, PDF, RTF or Word through the
   system share sheet — Mail, Messages, AirDrop, Notes… — named after the
   document.

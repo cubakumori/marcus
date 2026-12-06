@@ -170,4 +170,22 @@ final class TableFormatterTests: XCTestCase {
         let edit = try XCTUnwrap(TableFormatter.edit(in: text, caretAt: (text as NSString).length))
         XCTAssertTrue((edit.replacement as NSString).substring(to: edit.caretOffset).hasSuffix("| 22"))
     }
+
+    // MARK: Copy Table / Export as Excel support
+
+    func testTableRangeCoversHeaderToLastRow() {
+        let text = "intro\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\nfin\n"
+        let range = TableFormatter.tableRange(in: text, caretAt: 30)
+        XCTAssertEqual(range.map { (text as NSString).substring(with: $0) }, "| a | b |\n|---|---|\n| 1 | 2 |")
+        XCTAssertNil(TableFormatter.tableRange(in: text, caretAt: 2))
+    }
+
+    func testMayContainTable() {
+        XCTAssertTrue(TableFormatter.mayContainTable("| a | b |\n|---|---|\n| 1 | 2 |\n"))
+        XCTAssertTrue(TableFormatter.mayContainTable("a | b\n:-- | --:\n1 | 2\n"))
+        XCTAssertTrue(TableFormatter.mayContainTable("| a |\n| :-: |\n"))
+        XCTAssertFalse(TableFormatter.mayContainTable("# Título\n\ntexto\n\n---\n\nmás\n"))
+        XCTAssertFalse(TableFormatter.mayContainTable("a - b | c\n"))
+        XCTAssertFalse(TableFormatter.mayContainTable(""))
+    }
 }

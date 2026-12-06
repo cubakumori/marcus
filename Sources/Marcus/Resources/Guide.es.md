@@ -201,7 +201,25 @@ sobre fondo gris. Si el front matter trae `title:`, va a las propiedades
 del documento. Como el RTF, sale siempre sobre página clara; los enlaces a
 archivos de tu disco se escriben como texto, con la ruta al lado.
 
-Archivo → Compartir entrega ese mismo HTML, PDF, RTF o Word a la hoja de
+Archivo → Exportar como Excel… busca todas las tablas del documento y las
+escribe en un solo `.xlsx`, una hoja por tabla, con el nombre del
+encabezado que la precede (o «Tabla 1», «Tabla 2»… si no lo hay). Lo abren
+también Numbers y Google Sheets. Las celdas van sin la sintaxis de
+Markdown, la cabecera en negrita y fija, y las columnas con su alineación.
+
+El panel pregunta cómo leer los **números**, porque `1.234` es mil
+doscientos treinta y cuatro para unos y uno coma dos para otros: *coma
+decimal* (`1.234,5`), *punto decimal* (`1,234.5`) o *como texto*, que no
+convierte nada. Lo que parece un número pero no encaja con lo elegido se
+exporta como texto, sin cambiarlo, y Marcus te dice qué celdas fueron.
+Fechas, porcentajes, monedas y códigos que empiezan por cero (`08001`) van
+siempre como texto.
+
+Para llevarte una sola tabla, Formato → Copiar tabla (también con clic
+derecho dentro de la tabla) la deja en el portapapeles lista para pegar:
+en celdas en una hoja de cálculo, como tabla en Notas, Mail o Word.
+
+Archivo → Compartir entrega el HTML, PDF, RTF o Word a la hoja de
 compartir del sistema — Mail, Mensajes, AirDrop, Notas y lo que tengas —,
 con el nombre del documento.
 

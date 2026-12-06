@@ -2,9 +2,11 @@
 "About Marcus" = "About Marcus";
 "Actual Size" = "Actual Size";
 "Appearance" = "Appearance";
+"As text, unchanged" = "As text, unchanged";
 "Bold" = "Bold";
 "Bring All to Front" = "Bring All to Front";
 "Cancel" = "Cancel";
+"Cells that look like numbers but were left as text: %d" = "Cells that look like numbers but were left as text: %d";
 "Check Document Now" = "Check Document Now";
 "Check Grammar With Spelling" = "Check Grammar With Spelling";
 "Check Spelling While Typing" = "Check Spelling While Typing";
@@ -15,10 +17,13 @@
 "Columns:" = "Columns:";
 "Continue lists on ⏎" = "Continue lists on ⏎";
 "Copy" = "Copy";
+"Copy Table" = "Copy Table";
 "Copy as HTML" = "Copy as HTML";
 "Cut" = "Cut";
 "Dark" = "Dark";
 "Data rows, not counting the header row. Tab moves between cells afterwards." = "Data rows, not counting the header row. Tab moves between cells afterwards.";
+"Decimal comma (1.234,5)" = "Decimal comma (1.234,5)";
+"Decimal point (1,234.5)" = "Decimal point (1,234.5)";
 "Document Outline" = "Document Outline";
 "Don't Move" = "Don't Move";
 "Don't ask again" = "Don't ask again";
@@ -29,6 +34,8 @@
 "Editor" = "Editor";
 "Editor theme:" = "Editor theme:";
 "Export and Share" = "Export and Share";
+"Export as Excel writes one sheet per Markdown table, and found none. Nothing was saved." = "Export as Excel writes one sheet per Markdown table, and found none. Nothing was saved.";
+"Export as Excel…" = "Export as Excel…";
 "Export as HTML…" = "Export as HTML…";
 "Export as PDF…" = "Export as PDF…";
 "Export as RTF…" = "Export as RTF…";
@@ -77,6 +84,7 @@
 "Move it there so macOS keeps a single copy and finds its Services. Marcus will reopen from its new location." = "Move it there so macOS keeps a single copy and finds its Services. Marcus will reopen from its new location.";
 "Move to Applications" = "Move to Applications";
 "New" = "New";
+"Numbers:" = "Numbers:";
 "OK" = "OK";
 "Open Recent" = "Open Recent";
 "Open any text file" = "Open any text file";
@@ -123,8 +131,11 @@
 "Superscript" = "Superscript";
 "System" = "System";
 "Tab moves between table cells" = "Tab moves between table cells";
+"Table" = "Table";
 "Tables" = "Tables";
 "Theme" = "Theme";
+"They do not fit the number format you chose, so they were exported as text and nothing was changed:" = "They do not fit the number format you chose, so they were exported as text and nothing was changed:";
+"This document has no tables" = "This document has no tables";
 "This file was changed by another application" = "This file was changed by another application";
 "This format (%@) has no preview. Marcus is a primary tool for text, optimized for Markdown." = "This format (%@) has no preview. Marcus is a primary tool for text, optimized for Markdown.";
 "Undo" = "Undo";
@@ -140,3 +151,5 @@
 "Zoom In" = "Zoom In";
 "Zoom Out" = "Zoom Out";
 "text" = "text";
+"“%1$@”, row %2$d: %3$@" = "“%1$@”, row %2$d: %3$@";
+"…and %d more." = "…and %d more.";

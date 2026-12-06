@@ -101,6 +101,20 @@ public enum TableFormatter {
         format(lines.map { cells(of: $0) }, caretRow: 0, caretInLine: 0).lines
     }
 
+    /// The source range of the table under the caret (header to last row,
+    /// without the final line break), for Copy Table; nil outside a table.
+    public static func tableRange(in text: String, caretAt offset: Int) -> NSRange? {
+        locate(in: text, caretAt: offset)?.range
+    }
+
+    /// Whether the text has something shaped like a table's delimiter row
+    /// (`| --- | :-: |`). Cheap on purpose — it only enables a menu item;
+    /// a hit inside a code block is settled by the real parse afterwards.
+    public static func mayContainTable(_ text: String) -> Bool {
+        text.range(of: #"(?m)^[ \t]*\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)*\|[ \t]*(:?-+:?[ \t]*)?$"#,
+                   options: .regularExpression) != nil
+    }
+
     // MARK: - Locating
 
     struct Located {

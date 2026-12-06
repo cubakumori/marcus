@@ -251,6 +251,71 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Insertar" } }
       }
     },
+    "Export as Excel…" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Exportar como Excel…" } }
+      }
+    },
+    "Copy Table" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Copiar tabla" } }
+      }
+    },
+    "Numbers:" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Números:" } }
+      }
+    },
+    "Decimal comma (1.234,5)" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Coma decimal (1.234,5)" } }
+      }
+    },
+    "Decimal point (1,234.5)" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Punto decimal (1,234.5)" } }
+      }
+    },
+    "As text, unchanged" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Como texto, sin cambios" } }
+      }
+    },
+    "Table" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tabla" } }
+      }
+    },
+    "This document has no tables" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Este documento no tiene tablas" } }
+      }
+    },
+    "Export as Excel writes one sheet per Markdown table, and found none. Nothing was saved." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Exportar como Excel escribe una hoja por cada tabla de Markdown, y no ha encontrado ninguna. No se ha guardado nada." } }
+      }
+    },
+    "“%1$@”, row %2$d: %3$@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "«%1$@», fila %2$d: %3$@" } }
+      }
+    },
+    "They do not fit the number format you chose, so they were exported as text and nothing was changed:" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No encajan con el formato de números elegido, así que se han exportado como texto, sin cambiar nada:" } }
+      }
+    },
+    "…and %d more." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "…y %d más." } }
+      }
+    },
+    "Cells that look like numbers but were left as text: %d" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Celdas que parecen números y se han dejado como texto: %d" } }
+      }
+    },
     "Insert Link" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Insertar enlace" } }

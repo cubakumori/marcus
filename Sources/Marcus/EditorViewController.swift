@@ -160,7 +160,11 @@ final class EditorTextView: NSTextView {
                                    action: inTable ? #selector(EditorViewController.formatTable(_:))
                                                    : #selector(EditorViewController.insertMarkdownTable(_:)),
                                    keyEquivalent: ""), at: 2)
-        menu.insertItem(.separator(), at: 3)
+        if inTable {
+            menu.insertItem(NSMenuItem(title: L("Copy Table"),
+                                       action: #selector(EditorViewController.copyTable(_:)), keyEquivalent: ""), at: 3)
+        }
+        menu.insertItem(.separator(), at: inTable ? 4 : 3)
         return menu
     }
 
@@ -547,6 +551,10 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, @preconc
             return document.format.supportsMarkdown && textView.isEditable
                 && TableFormatter.isInTable(textView.string, caretAt: textView.selectedRange().location)
         }
+        if menuItem.action == #selector(copyTable(_:)) {
+            return document.format.supportsMarkdown
+                && TableFormatter.isInTable(textView.string, caretAt: textView.selectedRange().location)
+        }
         if menuItem.action == #selector(insertMarkdownTable(_:)) {
             return document.format.supportsMarkdown && textView.isEditable
                 && !TableFormatter.isInTable(textView.string, caretAt: textView.selectedRange().location)
@@ -834,6 +842,40 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, @preconc
         textView.didChangeText()
         textView.setSelectedRange(target)
         textView.scrollRangeToVisible(target)
+    }
+
+    /// Format → Copy Table (also on right-click inside a table): the table
+    /// under the caret as tab-separated text and as an HTML table, so it
+    /// pastes into cells in a spreadsheet and as a table in Notes, Mail or
+    /// Word (`TableCopy`). Numbers go as written.
+    @objc func copyTable(_ sender: Any?) {
+        if !copyTable(to: .general) { NSSound.beep() }
+    }
+
+    /// The pasteboard comes as a parameter so the verification hook never
+    /// writes the user's.
+    @discardableResult
+    func copyTable(to pasteboard: NSPasteboard) -> Bool {
+        let text = textView.string
+        guard document.format.supportsMarkdown,
+              let range = TableFormatter.tableRange(in: text, caretAt: textView.selectedRange().location),
+              let content = TableCopy.content(of: (text as NSString).substring(with: range))
+        else { return false }
+        pasteboard.clearContents()
+        pasteboard.setString(content.html, forType: .html)
+        pasteboard.setString(content.tabSeparated, forType: .tabularText)
+        pasteboard.setString(content.tabSeparated, forType: .string)
+        return true
+    }
+
+    /// For `-MarcusDebugCopyTable`: copies the table under `caret` to a
+    /// private pasteboard and reports what landed there.
+    func debugCopyTable(caret: Int) -> (handled: Bool, tabSeparated: String, html: String) {
+        textView.setSelectedRange(NSRange(location: caret, length: 0))
+        let pasteboard = NSPasteboard(name: NSPasteboard.Name("com.cubakumori.marcus.debug-paste"))
+        pasteboard.clearContents()
+        let handled = copyTable(to: pasteboard)
+        return (handled, pasteboard.string(forType: .tabularText) ?? "", pasteboard.string(forType: .html) ?? "")
     }
 
     /// For `-MarcusDebugFormatTable`: places the caret, runs the command

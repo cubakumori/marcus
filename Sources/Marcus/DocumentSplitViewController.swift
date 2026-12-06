@@ -98,6 +98,40 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
             debugDocxExported = true
             document.writeDocx(to: URL(fileURLWithPath: path))
         }
+        // And for Excel: `-MarcusDebugExportXlsx /tmp/out.xlsx` writes the
+        // workbook (numbers read as `-MarcusXlsxNumbers comma|point|text`
+        // says) and `/tmp/out.xlsx.json` with the sheet names, the cells
+        // left as text and the alert the user would get.
+        if let path = UserDefaults.standard.string(forKey: "MarcusDebugExportXlsx"), !debugXlsxExported {
+            debugXlsxExported = true
+            document.writeXlsx(to: URL(fileURLWithPath: path), numbers: MarkdownDocument.xlsxNumbers) { export in
+                let report = MarkdownDocument.xlsxReport(export)
+                let payload: [String: Any] = [
+                    "sheets": export?.sheetNames ?? [],
+                    "mismatches": (export?.mismatches ?? []).map { "\($0.sheet)!R\($0.row)C\($0.column)=\($0.text)" },
+                    "alertTitle": report?.title ?? "",
+                    "alertDetail": report?.detail ?? "",
+                ]
+                let json = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys])
+                try? json?.write(to: URL(fileURLWithPath: path + ".json"))
+            }
+        }
+        // Copies the table under a UTF-16 offset 2 s in to a private
+        // pasteboard and dumps what landed: `-MarcusDebugCopyTable
+        // "offset;/out.json"`.
+        if let spec = UserDefaults.standard.string(forKey: "MarcusDebugCopyTable"), !debugTableCopied {
+            debugTableCopied = true
+            let parts = spec.components(separatedBy: ";")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { [weak self] in
+                guard let self, parts.count == 2, let offset = Int(parts[0]) else { return }
+                let result = self.editorController.debugCopyTable(caret: offset)
+                let payload: [String: Any] = [
+                    "handled": result.handled, "tabSeparated": result.tabSeparated, "html": result.html,
+                ]
+                let json = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys])
+                try? json?.write(to: URL(fileURLWithPath: parts[1]))
+            }
+        }
         // Places the caret at a UTF-16 offset once the first render had
         // time to finish — exercises the caret→preview sync end to end.
         let caretAt = UserDefaults.standard.integer(forKey: "MarcusDebugCaretAt")
@@ -407,6 +441,8 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
     }
 
     private var debugPDFExported = false
+    private var debugXlsxExported = false
+    private var debugTableCopied = false
     private var debugLinkInserted = false
     private var debugToggleScheduled = false
     private var debugCaretScheduled = false

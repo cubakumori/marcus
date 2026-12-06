@@ -10,6 +10,24 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ### Añadido
 
+- Archivo → Exportar como Excel… (propuesta de Ernesto, 2026-12-06):
+  todas las tablas del documento en un `.xlsx`, una hoja por tabla, con
+  el nombre del encabezado que la precede o «Tabla N». Celdas sin
+  sintaxis de Markdown, cabecera en negrita e inmovilizada, alineación
+  de columna y ancho según el contenido. El panel de guardar pregunta
+  cómo leer los números —coma decimal, punto decimal o como texto; por
+  defecto el del Mac, después el último elegido— y lo que parece número
+  pero no encaja se exporta como texto y se avisa con la hoja y la fila.
+  Fechas, porcentajes, monedas, códigos con cero inicial y cifras de más
+  de 15 dígitos van siempre como texto. Desactivado si el documento no
+  tiene tablas. Escritor propio (`MarkdownXlsxExporter`, sobre el zip del
+  Word) y `SpreadsheetNumber` en MarcusCore; gancho
+  `-MarcusDebugExportXlsx`.
+- Formato → Copiar tabla (también con clic derecho dentro de una
+  tabla): la tabla bajo el cursor va al portapapeles como texto separado
+  por tabuladores y como tabla HTML, para pegarla en celdas en Excel o
+  Numbers y como tabla en Notas, Mail o Word. Gancho
+  `-MarcusDebugCopyTable`.
 - Formato → Insertar enlace (⌘K, también con clic derecho en el editor,
   junto a imagen y tabla): escribe `[texto](url)` sin diálogos y deja
   seleccionado lo que falta. Con texto seleccionado, lo convierte en el

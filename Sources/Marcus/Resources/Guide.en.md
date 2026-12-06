@@ -186,7 +186,25 @@ background. A `title:` in the front matter goes to the document's
 properties. Like the RTF, it always comes out on a light page; links to
 files on your disk are written as text, with the path next to them.
 
-File → Share hands the same HTML, PDF, RTF or Word to the system share sheet —
+File → Export as Excel… finds every table in the document and writes
+them into one `.xlsx`, a sheet per table, named after the heading above
+it (or "Table 1", "Table 2"… when there is none). Numbers and Google
+Sheets open it too. Cells go without Markdown syntax, the header row bold
+and frozen, columns with their alignment.
+
+The panel asks how to read the **numbers**, because `1.234` is one
+thousand two hundred and thirty-four to some and one point two to others:
+*decimal comma* (`1.234,5`), *decimal point* (`1,234.5`) or *as text*,
+which converts nothing. Whatever looks like a number but does not fit
+your choice is exported as text, unchanged, and Marcus tells you which
+cells those were. Dates, percentages, currency and codes with a leading
+zero (`08001`) always go as text.
+
+To take a single table with you, Format → Copy Table (also on right-click
+inside the table) leaves it on the clipboard ready to paste: into cells
+in a spreadsheet, as a table in Notes, Mail or Word.
+
+File → Share hands the HTML, PDF, RTF or Word to the system share sheet —
 Mail, Messages, AirDrop, Notes and whatever else you have — named after
 the document.
 

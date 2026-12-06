@@ -10,12 +10,16 @@
 	<string>Tamaño real</string>
 	<key>Appearance</key>
 	<string>Apariencia</string>
+	<key>As text, unchanged</key>
+	<string>Como texto, sin cambios</string>
 	<key>Bold</key>
 	<string>Negrita</string>
 	<key>Bring All to Front</key>
 	<string>Traer todo al frente</string>
 	<key>Cancel</key>
 	<string>Cancelar</string>
+	<key>Cells that look like numbers but were left as text: %d</key>
+	<string>Celdas que parecen números y se han dejado como texto: %d</string>
 	<key>Check Document Now</key>
 	<string>Comprobar documento ahora</string>
 	<key>Check Grammar With Spelling</key>
@@ -36,6 +40,8 @@
 	<string>Continuar listas al pulsar ⏎</string>
 	<key>Copy</key>
 	<string>Copiar</string>
+	<key>Copy Table</key>
+	<string>Copiar tabla</string>
 	<key>Copy as HTML</key>
 	<string>Copiar como HTML</string>
 	<key>Cut</key>
@@ -44,6 +50,10 @@
 	<string>Oscuro</string>
 	<key>Data rows, not counting the header row. Tab moves between cells afterwards.</key>
 	<string>Filas de datos, sin contar la cabecera. Después, el tabulador salta de celda en celda.</string>
+	<key>Decimal comma (1.234,5)</key>
+	<string>Coma decimal (1.234,5)</string>
+	<key>Decimal point (1,234.5)</key>
+	<string>Punto decimal (1,234.5)</string>
 	<key>Document Outline</key>
 	<string>Esquema del documento</string>
 	<key>Don't Move</key>
@@ -64,6 +74,10 @@
 	<string>Tema del editor:</string>
 	<key>Export and Share</key>
 	<string>Exportar y compartir</string>
+	<key>Export as Excel writes one sheet per Markdown table, and found none. Nothing was saved.</key>
+	<string>Exportar como Excel escribe una hoja por cada tabla de Markdown, y no ha encontrado ninguna. No se ha guardado nada.</string>
+	<key>Export as Excel…</key>
+	<string>Exportar como Excel…</string>
 	<key>Export as HTML…</key>
 	<string>Exportar como HTML…</string>
 	<key>Export as PDF…</key>
@@ -160,6 +174,8 @@
 	<string>Mover a Aplicaciones</string>
 	<key>New</key>
 	<string>Nuevo</string>
+	<key>Numbers:</key>
+	<string>Números:</string>
 	<key>OK</key>
 	<string>Aceptar</string>
 	<key>Open Recent</key>
@@ -252,10 +268,16 @@
 	<string>Sistema</string>
 	<key>Tab moves between table cells</key>
 	<string>Tabulador entre celdas de tabla</string>
+	<key>Table</key>
+	<string>Tabla</string>
 	<key>Tables</key>
 	<string>Tablas</string>
 	<key>Theme</key>
 	<string>Tema</string>
+	<key>They do not fit the number format you chose, so they were exported as text and nothing was changed:</key>
+	<string>No encajan con el formato de números elegido, así que se han exportado como texto, sin cambiar nada:</string>
+	<key>This document has no tables</key>
+	<string>Este documento no tiene tablas</string>
 	<key>This file was changed by another application</key>
 	<string>Otra aplicación ha modificado este archivo</string>
 	<key>This format (%@) has no preview. Marcus is a primary tool for text, optimized for Markdown.</key>
@@ -286,5 +308,9 @@
 	<string>Reducir tamaño</string>
 	<key>text</key>
 	<string>texto</string>
+	<key>“%1$@”, row %2$d: %3$@</key>
+	<string>«%1$@», fila %2$d: %3$@</string>
+	<key>…and %d more.</key>
+	<string>…y %d más.</string>
 </dict>
 </plist>

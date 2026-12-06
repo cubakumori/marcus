@@ -77,6 +77,7 @@ Son requisitos, no aspiraciones. Se verifican con tests de rendimiento y bloquea
 | `-MarcusDebugCopyHTML YES` | Copiar como HTML; inspeccionar luego el portapapeles |
 | `-MarcusDebugShare "pdf;/o.json"` | Compartir como HTML/PDF/RTF/Word (`html`, `pdf`, `rtf`, `docx`) a los 2 s; a los 5 s vuelca el archivo ofrecido (ruta, bytes), los servicios propuestos por el sistema y las ventanas visibles ajenas al documento (la hoja) |
 | `-MarcusDebugExportPDF /out.pdf` · `-MarcusDebugExportRTF /out.rtf` · `-MarcusDebugExportDocx /out.docx` | Exporta el PDF (en texto plano honesto, la impresión monoespaciada) · el RTF · el Word sin panel. El `.docx` se mira sin Word con `qlmanage -t -s 1400 -o carpeta out.docx` (Vista rápida) y `unzip -t` |
+| `-MarcusDebugExportXlsx /out.xlsx` · `-MarcusDebugCopyTable "offset;/o.json"` | Exporta las tablas a Excel sin panel, leyendo los números como diga `-MarcusXlsxNumbers comma\|point\|text`, y deja `/out.xlsx.json` con las hojas, las celdas dejadas como texto y el aviso que vería el usuario; el `.xlsx` se valida con `unzip -t` y `xmllint`, y se mira con `qlmanage -t` · copia la tabla bajo el offset a un portapapeles privado y vuelca el texto tabulado y el HTML |
 | `-MarcusDebugSaveAfter N` · `-MarcusDebugQuitAfter N` | Guarda el documento frontal a los N s (bytes escritos) · sale limpio por `NSApp.terminate` (guarda estado) |
 | `-MarcusDebugDumpDocState /o.json` | A 2 s: nombre, URL, formato, subtítulo, barra de recuento, ortografía, fuente inicial, texto de la preview |
 | `-MarcusDebugDumpSyncState /o.json` | A 4 s: scroll y anclas de la preview, `syncedLocation`, caret del editor, longitud del texto |
@@ -275,7 +276,7 @@ Ronda manual pendiente (Ernesto):
 Nota: la pasada barata de `accessibilityLabel`/rol en las vistas propias
 se consideró para v0.6.0 y se pospone aquí, para no partir el trabajo.
 
-## Estado tras v0.13.0 (actualizado 2026-11-29)
+## Estado tras v0.13.0 (actualizado 2026-12-06)
 
 Los pasos acordados tras v0.8.0 (pegar URL como enlace, Compartir, RTF) y
 las candidatas hechas después están publicados: v0.9.0 (enlace, Compartir,
@@ -287,7 +288,8 @@ de Atajos y diccionario AppleScript). El detalle vive en el CHANGELOG;
 aquí solo lo que queda por delante.
 
 - Sin publicar todavía (CHANGELOG, `[Sin publicar]`): Insertar enlace
-  (⌘K) y la prueba de sandbox con su script
+  (⌘K), Exportar como Excel, Copiar tabla y la prueba de sandbox con su
+  script
 - Modo concentración descartada el 2026-10-05 tras probarla (ver
   «Candidatas»)
 - Las acciones de Atajos (v0.13.0) no pueden ejecutarse con la firma ad
@@ -503,6 +505,14 @@ aquí solo lo que queda por delante.
     AppKit sin WebKit; exportaciones y Compartir siguen desactivados en
     esos formatos
   - Sub/superíndices: comprometida como D17
+  - Excel y Copiar tabla (2026-12-06, propuesta de Ernesto): el formato
+    de los números lo elige el usuario en el panel (coma decimal, punto
+    decimal o texto; por defecto el del Mac, luego el último usado) y lo
+    que no encaja va como texto con aviso: Marcus nunca adivina un
+    número. Siempre texto: fechas, porcentajes, monedas, códigos con
+    cero inicial y más de 15 dígitos. Fuera: fórmulas, colores, importar
+    de Excel, CSV, Compartir y Atajos como Excel. Copiar tabla deja los
+    números como están escritos (los interpreta la hoja de cálculo)
   - Insertar enlace (2026-11-29): sin hoja ni diálogo, sin des-envolver, sin
     enlaces de referencia. Elegir un archivo con panel para un enlace
     relativo queda para después de los marcadores (toca el sandbox)

@@ -49,10 +49,15 @@ final class MarkdownDocument: NSDocument {
             #selector(exportAsHTML(_:)), #selector(exportAsPDF(_:)),
             #selector(exportAsRTF(_:)), #selector(exportAsDocx(_:)),
             #selector(shareAsHTML(_:)), #selector(shareAsPDF(_:)), #selector(shareAsRTF(_:)),
-            #selector(shareAsDocx(_:)),
+            #selector(shareAsDocx(_:)), #selector(exportAsXlsx(_:)),
         ]
         if let action = item.action, markdownOnly.contains(action), !format.supportsMarkdown {
             return false
+        }
+        // Export as Excel needs a table; a cheap look, settled for real
+        // by the export itself.
+        if item.action == #selector(exportAsXlsx(_:)) {
+            return TableFormatter.mayContainTable(textStorage.string)
         }
         return super.validateUserInterfaceItem(item)
     }
@@ -293,6 +298,100 @@ final class MarkdownDocument: NSDocument {
                 _ = await MainActor.run { self.presentError(error) }
             }
         }
+    }
+
+    // MARK: - Excel
+
+    /// How Export as Excel reads number-looking cells: the last choice, or
+    /// the Mac's own decimal separator the first time.
+    static let xlsxNumbersKey = "MarcusXlsxNumbers"
+
+    static var xlsxNumbers: SpreadsheetNumber.Convention {
+        UserDefaults.standard.string(forKey: xlsxNumbersKey).flatMap(SpreadsheetNumber.Convention.init(rawValue:))
+            ?? .matching(decimalSeparator: Locale.current.decimalSeparator)
+    }
+
+    /// File → Export as Excel: every table of the document as a sheet of
+    /// one `.xlsx` (`MarkdownXlsxExporter`). The panel asks how to read
+    /// the numbers, because `1.234` is two different numbers depending on
+    /// who wrote it; what does not fit the answer goes out as text and is
+    /// reported afterwards.
+    @objc func exportAsXlsx(_ sender: Any?) {
+        guard let window = windowForSheet else { return }
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [
+            UTType("org.openxmlformats.spreadsheetml.sheet") ?? UTType(filenameExtension: "xlsx") ?? .data
+        ]
+        panel.nameFieldStringValue = (displayName as NSString).deletingPathExtension + ".xlsx"
+
+        let popup = NSPopUpButton(frame: .zero, pullsDown: false)
+        let choices: [(SpreadsheetNumber.Convention, String)] = [
+            (.commaDecimal, L("Decimal comma (1.234,5)")),
+            (.pointDecimal, L("Decimal point (1,234.5)")),
+            (.text, L("As text, unchanged")),
+        ]
+        for (_, title) in choices { popup.addItem(withTitle: title) }
+        popup.selectItem(at: choices.firstIndex { $0.0 == Self.xlsxNumbers } ?? 0)
+        let label = NSTextField(labelWithString: L("Numbers:"))
+        let row = NSStackView(views: [label, popup])
+        row.orientation = .horizontal
+        row.edgeInsets = NSEdgeInsets(top: 8, left: 20, bottom: 8, right: 20)
+        panel.accessoryView = row
+
+        panel.beginSheetModal(for: window) { response in
+            guard response == .OK, let url = panel.url else { return }
+            let numbers = choices[max(popup.indexOfSelectedItem, 0)].0
+            UserDefaults.standard.set(numbers.rawValue, forKey: Self.xlsxNumbersKey)
+            self.writeXlsx(to: url, numbers: numbers)
+        }
+    }
+
+    /// Writes the workbook and, with a window, tells the user about cells
+    /// left as text; `completion` gets the export (nil: no tables).
+    func writeXlsx(to url: URL, numbers: SpreadsheetNumber.Convention,
+                   completion: (@MainActor @Sendable (XlsxExport?) -> Void)? = nil) {
+        let text = textStorage.string
+        let options = XlsxExportOptions(numbers: numbers, tableName: L("Table"))
+        Task.detached(priority: .userInitiated) {
+            do {
+                let export = MarkdownXlsxExporter.export(from: text, options: options)
+                try export?.data.write(to: url, options: .atomic)
+                await MainActor.run {
+                    self.reportXlsx(export)
+                    completion?(export)
+                }
+            } catch {
+                _ = await MainActor.run { self.presentError(error) }
+            }
+        }
+    }
+
+    /// The two things worth a sheet after an Excel export: there were no
+    /// tables after all (the menu's check is a cheap one), or some cells
+    /// look like numbers but do not fit the chosen format.
+    private func reportXlsx(_ export: XlsxExport?) {
+        guard let window = windowForSheet, let message = Self.xlsxReport(export) else { return }
+        let alert = NSAlert()
+        alert.messageText = message.title
+        alert.informativeText = message.detail
+        alert.beginSheetModal(for: window)
+    }
+
+    static func xlsxReport(_ export: XlsxExport?) -> (title: String, detail: String)? {
+        guard let export else {
+            return (L("This document has no tables"),
+                    L("Export as Excel writes one sheet per Markdown table, and found none. Nothing was saved."))
+        }
+        guard !export.mismatches.isEmpty else { return nil }
+        let shown = export.mismatches.prefix(5).map {
+            String(format: L("“%1$@”, row %2$d: %3$@"), $0.sheet, $0.row, $0.text)
+        }
+        var detail = L("They do not fit the number format you chose, so they were exported as text and nothing was changed:")
+            + "\n\n" + shown.joined(separator: "\n")
+        if export.mismatches.count > shown.count {
+            detail += "\n" + String(format: L("…and %d more."), export.mismatches.count - shown.count)
+        }
+        return (String(format: L("Cells that look like numbers but were left as text: %d"), export.mismatches.count), detail)
     }
 
     override func printDocument(_ sender: Any?) {
