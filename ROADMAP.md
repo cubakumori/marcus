@@ -302,8 +302,10 @@ aquí solo lo que queda por delante.
   la 1.0»). La prueba de sandbox está hecha
   (2026-11-21, tabla en «Candidatas») y los marcadores por carpeta
   también (v0.15.0, con su ronda manual hecha). Siguiente: la cuenta
-  de Apple Developer, que Ernesto aún no ha dado de alta (2026-12-06);
-  mientras tanto, comprobar Writing Tools, que no depende de ella
+  de Apple Developer, que Ernesto aún no ha dado de alta (2026-12-06).
+  Comprobar Writing Tools queda aplazado (2026-12-06, ver «Candidatas»):
+  no es comprobable en este Mac sin Apple Intelligence; queda por
+  decidir si la 1.0 espera a esa comprobación
 - Release automatizada por tag en CI: aplazada por Ernesto (2026-10-03).
   Desde 2026-10-04 las versiones nuevas llevan solo tag en GitHub, sin
   release ni `.dmg` (ver «Presentación» y DEPLOY)
@@ -465,7 +467,30 @@ aquí solo lo que queda por delante.
 - **Herramientas de escritura del sistema** (anotada 2026-10-03, de
   MarkEdit): comprobar que Apple Intelligence (Writing Tools) y las
   predicciones en línea funcionan en el editor y no estropean el Markdown;
-  AppKit las da casi gratis en un `NSTextView`
+  AppKit las da casi gratis en un `NSTextView`. **Aplazada por Ernesto
+  el 2026-12-06**: no es comprobable en su Mac, que no tiene Apple
+  Intelligence activado, y no se programan protecciones a ciegas. Se
+  retoma cuando haya un Mac con Apple Intelligence. Ya mirado, para no
+  repetirlo:
+  - Quien tiene Apple Intelligence ya ve Writing Tools en el editor
+    (clic derecho sobre una selección): Marcus no configura nada, rige
+    el comportamiento por defecto del sistema
+  - Riesgos que la ronda debe mirar: sintaxis perdida al reescribir
+    (`**`, corchetes de enlaces, barras de tablas), código y front
+    matter «corregidos», «lista» y «tabla» devueltas con formato
+    enriquecido, resaltado sin repintar y deshacer en varios pasos
+  - Lo que ofrece el SDK (macOS 15, condicionado: Marcus admite macOS
+    14): `writingToolsBehavior` (completo, limitado a panel o ninguno),
+    `allowedWritingToolsResultOptions` (solo texto plano),
+    `textView(_:writingToolsIgnoredRangesInEnclosingRange:)` para
+    proteger rangos, y `textViewWritingToolsWillBegin`/`DidEnd`
+  - Alcance previsto: primero medir (modo y predicciones en
+    `-MarcusDebugDumpDocState`, documento de prueba con negrita,
+    enlaces, listas, tabla, código y front matter, ronda manual de
+    Corregir, Reescribir y Resumir); corregir solo lo que la ronda
+    demuestre, con la lógica de rangos protegidos en MarcusCore sobre
+    el escáner; sin ajuste nuevo salvo que haga falta. Fuera: IA propia,
+    menús nuevos, conexiones de red
 - **Homebrew** (`brew install --cask marcus`, anotada 2026-10-03, de
   MarkEdit): desde el 2026-09-01 Homebrew solo admite casks que pasan
   Gatekeeper, así que exige firma Developer ID y notarización — depende de
