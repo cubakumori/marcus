@@ -66,8 +66,10 @@
 	<string>Texto</string>
 	<key>The export could not be written.</key>
 	<string>No se pudo escribir la exportación.</string>
-	<key>Where to create the file. Your Documents folder when left empty.</key>
-	<string>Dónde crear el archivo. Tu carpeta Documentos si se deja vacío.</string>
+	<key>Where should Marcus create the file?</key>
+	<string>¿Dónde debe crear Marcus el archivo?</string>
+	<key>Where to create the file. Left empty, the App Store version asks for it and other builds use your Documents folder.</key>
+	<string>Dónde crear el archivo. Si se deja vacío, la versión de la App Store lo pregunta y las demás usan tu carpeta Documentos.</string>
 	<key>Word</key>
 	<string>Word</string>
 	<key>Word Count</key>

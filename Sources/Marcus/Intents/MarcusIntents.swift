@@ -122,7 +122,7 @@ struct CreateDocumentIntent: AppIntent {
     @Parameter(title: "File Name", default: "Untitled")
     var name: String
 
-    @Parameter(title: "Folder", description: "Where to create the file. Your Documents folder when left empty.", supportedTypeIdentifiers: ["public.folder"])
+    @Parameter(title: "Folder", description: "Where to create the file. Left empty, the App Store version asks for it and other builds use your Documents folder.", supportedTypeIdentifiers: ["public.folder"])
     var folder: IntentFile?
 
     @Parameter(title: "Open in Marcus", default: false)
@@ -141,6 +141,11 @@ struct CreateDocumentIntent: AppIntent {
         if let folder {
             guard let url = folder.fileURL else { throw IntentError.fileNotOnDisk }
             directory = url
+        } else if AppSandbox.isActive(environment: ProcessInfo.processInfo.environment) {
+            // In the sandbox «Documents» is a folder inside the app's
+            // container, which the user never sees: ask for a real one
+            // instead of inventing a default (ROADMAP, «Sandbox»).
+            throw $folder.needsValueError("Where should Marcus create the file?")
         } else {
             directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
                 ?? FileManager.default.homeDirectoryForCurrentUser
@@ -149,6 +154,10 @@ struct CreateDocumentIntent: AppIntent {
             FileManager.default.fileExists(atPath: directory.appendingPathComponent($0).path)
         }
         let url = directory.appendingPathComponent(fileName)
+        // The folder comes from Shortcuts with its own permission; a no-op
+        // outside the sandbox.
+        let scoped = directory.startAccessingSecurityScopedResource()
+        defer { if scoped { directory.stopAccessingSecurityScopedResource() } }
         let content = LineEnding.normalized(text)
         try TextFile.encode(content.hasSuffix("\n") || content.isEmpty ? content : content + "\n", lineEnding: .lf)
             .write(to: url, options: .withoutOverwriting)

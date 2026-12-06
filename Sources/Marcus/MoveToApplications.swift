@@ -8,13 +8,17 @@ import MarcusCore
 /// right one. The user can decline, and decline for good.
 ///
 /// Never shown for the bare executable or build products, nor during
-/// automated checks (`-MarcusDebugNoActivate`, `-MarcusSkipMoveToApplications`).
+/// automated checks (`-MarcusDebugNoActivate`, `-MarcusSkipMoveToApplications`),
+/// nor in the sandbox: the App Store installs where it should, and a
+/// sandboxed app can neither write to `/Applications` nor launch the
+/// shell that reopens it.
 @MainActor
 enum MoveToApplications {
 
     static let suppressKey = "MarcusSuppressMoveToApplications"
 
     static func offerIfNeeded() {
+        guard !FolderPermissions.isSandboxed else { return }
         let defaults = UserDefaults.standard
         let force = defaults.bool(forKey: "MarcusDebugShowMovePrompt")
         guard !defaults.bool(forKey: "MarcusSkipMoveToApplications"),

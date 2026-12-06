@@ -30,7 +30,8 @@
 "Reads a Markdown or text file the way Marcus does (any encoding it can read losslessly) and returns its text." = "Reads a Markdown or text file the way Marcus does (any encoding it can read losslessly) and returns its text.";
 "Text" = "Text";
 "The export could not be written." = "The export could not be written.";
-"Where to create the file. Your Documents folder when left empty." = "Where to create the file. Your Documents folder when left empty.";
+"Where should Marcus create the file?" = "Where should Marcus create the file?";
+"Where to create the file. Left empty, the App Store version asks for it and other builds use your Documents folder." = "Where to create the file. Left empty, the App Store version asks for it and other builds use your Documents folder.";
 "Word" = "Word";
 "Word Count" = "Word Count";
 "Words" = "Words";
