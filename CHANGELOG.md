@@ -35,7 +35,10 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
   (MarcusCore); `MarkdownImageReferences` y las imágenes no cargadas del
   render en MarcusPreview. Ganchos `-MarcusDebugOpenLink` y
   `-MarcusDebugAllowOpenedFolders`, y el estado de permisos en
-  `-MarcusDebugDumpDocState`.
+  `-MarcusDebugDumpDocState`. Verificado con ellos en el bundle con
+  sandbox (sin permiso, con la carpeta concedida, tras relanzar y desde
+  una subcarpeta; arranque 214 ms); el panel «Permitir…» de verdad queda
+  para la ronda manual.
 
 ### Cambiado
 

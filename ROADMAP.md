@@ -384,8 +384,19 @@ aquí solo lo que queda por delante.
       carpetas permitidas» retira lo guardado, pero una carpeta
       concedida por panel en esta sesión sigue legible hasta salir (el
       sistema no deja retirarla antes)
+    - Verificado con ganchos en `Marcus-sandbox.app` (2026-12-06): sin
+      permiso, franja y hoja solo por la imagen que existe (la que
+      falta no cuenta) y el ⌘-clic pediría la carpeta del documento;
+      con la carpeta concedida (`-MarcusDebugAllowOpenedFolders`), el
+      marcador se guarda, vuelve solo al relanzar, la imagen sale en la
+      vista previa, en el Word (`word/media`) y en el PDF, el ⌘-clic
+      abre el vecino en Marcus y un documento de una subcarpeta hereda
+      el permiso (una imagen fuera de él vuelve a poner la franja).
+      Sin denegaciones en el registro; arranque 214 ms con un marcador
+      que resolver. Fuera de sandbox: `sandboxed: false`, sin franja
     - Pendiente: la ronda manual de Ernesto (el panel solo lo pulsa una
-      persona) y, con la firma definitiva, las acciones de Atajos
+      persona; pasos en `dist/prueba-marcadores/PASOS-marcadores.md`)
+      y, con la firma definitiva, las acciones de Atajos
 - **Vista rápida (Quick Look)** (anotada 2026-10-03, idea tomada de
   MarkEdit): espacio en Finder sobre un `.md` lo muestra renderizado.
   Extensión de Quick Look nativa que reutiliza `MarkdownPreviewRenderer`;
