@@ -142,6 +142,34 @@ o, si tenías texto seleccionado, ese texto pasa a ser la descripción. La
 imagen se queda donde está: Marcus no copia nada. Un documento nuevo aún
 no tiene carpeta, así que Marcus te pide guardarlo antes.
 
+### Permiso de carpeta (versión de la App Store)
+
+A las apps de la Mac App Store, macOS solo les deja leer lo que tú abres:
+el documento, pero no las imágenes ni los archivos que tiene al lado. Por
+eso, cuando la vista previa no puede leer una imagen, una franja sobre
+ella lo dice y ofrece **Permitir…**: se abre un panel ya situado en la
+carpeta del documento y basta con pulsar «Permitir». Si las imágenes
+están más arriba (`../imagenes/foto.png`), sube en el panel y elige la
+carpeta que contiene a las dos.
+
+Marcus recuerda el permiso: vale para todos los documentos de esa carpeta
+y de sus subcarpetas, también la próxima vez que los abras, y solo lo usa
+mientras tengas abierto alguno. Nunca pregunta al abrir un documento ni
+por su cuenta; solo cuando hace falta:
+
+- en la vista previa, con la franja;
+- al exportar a HTML, PDF o Word, imprimir o compartir un documento con
+  imágenes que no puede leer: puedes permitir la carpeta o seguir sin
+  imágenes, y entonces cada una sale como su descripción;
+- al hacer ⌘-clic en un enlace a otro archivo de tu disco. Con el
+  permiso, lo que es texto se abre en Marcus y lo demás (un PDF, una
+  imagen) en su aplicación.
+
+Ajustes → **Olvidar carpetas permitidas** retira todos los permisos de
+una vez; Marcus volverá a preguntar cuando necesite uno. Si construyes
+Marcus desde el código, nada de esto aparece: fuera de la App Store lee
+las imágenes sin preguntar.
+
 ---
 
 La línea horizontal de arriba es `---` en su propia línea.
@@ -269,6 +297,9 @@ con el nombre del documento.
   comprimidos…) se siguen rechazando.
 - **Recuento de palabras**: Visualización → Mostrar recuento de
   palabras. La barra dice además el formato del documento.
+- **Olvidar carpetas permitidas** (solo en la versión de la App Store):
+  retira los permisos de carpeta que hayas dado para ver imágenes y
+  seguir enlaces. Está explicado en «Permiso de carpeta».
 
 ## Hazlo tuyo (funciones del sistema)
 

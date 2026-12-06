@@ -71,19 +71,9 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobar la ortografía al escribir" } }
       }
     },
-    "Choose the folder with this document's images, so Marcus can include them." : {
+    "Press Allow to let Marcus include the images in this folder." : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige la carpeta con las imágenes de este documento para que Marcus pueda incluirlas." } }
-      }
-    },
-    "Choose the folder with this document's images, so Marcus can show them." : {
-      "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige la carpeta con las imágenes de este documento para que Marcus pueda mostrarlas." } }
-      }
-    },
-    "Choose this document's folder, so Marcus can open “%@”." : {
-      "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige la carpeta de este documento para que Marcus pueda abrir «%@»." } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pulsa «Permitir» para que Marcus pueda incluir las imágenes de esta carpeta." } }
       }
     },
     "Choose “%@”, where the document is, or a folder that contains it." : {
@@ -344,6 +334,16 @@
     "As text, unchanged" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Como texto, sin cambios" } }
+      }
+    },
+    "Press Allow to let Marcus open “%@” from this folder." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pulsa «Permitir» para que Marcus pueda abrir «%@» desde esta carpeta." } }
+      }
+    },
+    "Press Allow to let Marcus show the images in this folder." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pulsa «Permitir» para que Marcus pueda mostrar las imágenes de esta carpeta." } }
       }
     },
     "Print Without Images" : {

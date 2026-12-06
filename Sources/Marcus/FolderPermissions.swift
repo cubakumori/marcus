@@ -184,6 +184,11 @@ final class FolderPermissions {
         guard Self.isSandboxed else { return }
         let path = FolderAccess.normalized(folder.path)
         var all = stored
+        // Already inside a remembered folder: that grant answers for it.
+        if let wider = FolderAccess.grant(covering: path, among: Array(all.keys)), wider != path {
+            sync()
+            return
+        }
         for old in FolderAccess.superseded(by: path, among: Array(all.keys)) {
             all[old] = nil
             release(old)

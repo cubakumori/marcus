@@ -968,7 +968,7 @@ final class DocumentSplitViewController: NSSplitViewController, NSMenuItemValida
             guard let self else { return }
             // Granting posts FolderPermissions.didChange, which renders again.
             self.document.requestFolderPermission(
-                message: L("Choose the folder with this document's images, so Marcus can show them."))
+                message: L("Press Allow to let Marcus show the images in this folder."))
         }
     }
 

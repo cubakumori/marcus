@@ -34,12 +34,6 @@
 	<string>Comprobar ortografía mientras se escribe</string>
 	<key>Check spelling while typing</key>
 	<string>Comprobar la ortografía al escribir</string>
-	<key>Choose the folder with this document's images, so Marcus can include them.</key>
-	<string>Elige la carpeta con las imágenes de este documento para que Marcus pueda incluirlas.</string>
-	<key>Choose the folder with this document's images, so Marcus can show them.</key>
-	<string>Elige la carpeta con las imágenes de este documento para que Marcus pueda mostrarlas.</string>
-	<key>Choose this document's folder, so Marcus can open “%@”.</key>
-	<string>Elige la carpeta de este documento para que Marcus pueda abrir «%@».</string>
 	<key>Choose “%@”, where the document is, or a folder that contains it.</key>
 	<string>Elige «%@», donde está el documento, o una carpeta que la contenga.</string>
 	<key>Clear Menu</key>
@@ -222,6 +216,12 @@
 	<string>Pegar</string>
 	<key>Plain Text</key>
 	<string>Texto plano</string>
+	<key>Press Allow to let Marcus include the images in this folder.</key>
+	<string>Pulsa «Permitir» para que Marcus pueda incluir las imágenes de esta carpeta.</string>
+	<key>Press Allow to let Marcus open “%@” from this folder.</key>
+	<string>Pulsa «Permitir» para que Marcus pueda abrir «%@» desde esta carpeta.</string>
+	<key>Press Allow to let Marcus show the images in this folder.</key>
+	<string>Pulsa «Permitir» para que Marcus pueda mostrar las imágenes de esta carpeta.</string>
 	<key>Preview</key>
 	<string>Vista previa</string>
 	<key>Preview hidden</key>

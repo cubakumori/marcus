@@ -63,7 +63,7 @@ extension MarkdownDocument {
                 switch response {
                 case .alertFirstButtonReturn:
                     self.requestFolderPermission(
-                        message: L("Choose the folder with this document's images, so Marcus can include them.")
+                        message: L("Press Allow to let Marcus include the images in this folder.")
                     ) { granted in
                         if granted { action() }
                     }
@@ -88,7 +88,7 @@ extension MarkdownDocument {
             return
         }
         requestFolderPermission(
-            message: String(format: L("Choose this document's folder, so Marcus can open “%@”."), file.lastPathComponent)
+            message: String(format: L("Press Allow to let Marcus open “%@” from this folder."), file.lastPathComponent)
         ) { granted in
             if granted { Self.open(file) }
         }

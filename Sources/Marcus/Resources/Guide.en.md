@@ -129,6 +129,33 @@ that text becomes the description. The image stays where it is: Marcus
 copies nothing. A new document has no folder yet, so Marcus asks you to
 save it first.
 
+### Folder permission (App Store version)
+
+macOS only lets Mac App Store apps read what you open: the document, but
+not the images and files sitting next to it. So when the preview cannot
+read an image, a strip above it says so and offers **Allow…**: a panel
+opens already showing the document's folder, and pressing "Allow" is
+enough. If the images live higher up (`../images/photo.png`), go up in
+the panel and choose the folder that contains both.
+
+Marcus remembers the permission: it covers every document in that folder
+and its subfolders, next time too, and it is only used while one of them
+is open. It never asks when a document opens, nor on its own; only when
+it is needed:
+
+- in the preview, with the strip;
+- when exporting to HTML, PDF or Word, printing or sharing a document
+  with images it cannot read: you can allow the folder or go on without
+  images, and then each one goes out as its description;
+- on ⌘-click on a link to another file on your disk. With the
+  permission, text opens in Marcus and the rest (a PDF, an image) in its
+  own app.
+
+Settings → **Forget Allowed Folders** takes every permission back at
+once; Marcus will ask again when it needs one. If you build Marcus from
+source, none of this shows up: outside the App Store it reads the images
+without asking.
+
 ---
 
 That horizontal rule above is `---` on its own line.
@@ -249,6 +276,9 @@ the document.
   never text (images, audio, archives…) are still refused.
 - **Word count**: View → Show Word Count. The bar also names the
   document's format.
+- **Forget Allowed Folders** (App Store version only): takes back the
+  folder permissions you gave to see images and follow links. Explained
+  under "Folder permission".
 
 ## Make it yours (system features)
 

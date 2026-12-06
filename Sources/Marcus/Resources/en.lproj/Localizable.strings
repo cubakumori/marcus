@@ -14,9 +14,6 @@
 "Check Grammar With Spelling" = "Check Grammar With Spelling";
 "Check Spelling While Typing" = "Check Spelling While Typing";
 "Check spelling while typing" = "Check spelling while typing";
-"Choose the folder with this document's images, so Marcus can include them." = "Choose the folder with this document's images, so Marcus can include them.";
-"Choose the folder with this document's images, so Marcus can show them." = "Choose the folder with this document's images, so Marcus can show them.";
-"Choose this document's folder, so Marcus can open “%@”." = "Choose this document's folder, so Marcus can open “%@”.";
 "Choose “%@”, where the document is, or a folder that contains it." = "Choose “%@”, where the document is, or a folder that contains it.";
 "Clear Menu" = "Clear Menu";
 "Close" = "Close";
@@ -108,6 +105,9 @@
 "Outline shown" = "Outline shown";
 "Paste" = "Paste";
 "Plain Text" = "Plain Text";
+"Press Allow to let Marcus include the images in this folder." = "Press Allow to let Marcus include the images in this folder.";
+"Press Allow to let Marcus open “%@” from this folder." = "Press Allow to let Marcus open “%@” from this folder.";
+"Press Allow to let Marcus show the images in this folder." = "Press Allow to let Marcus show the images in this folder.";
 "Preview" = "Preview";
 "Preview hidden" = "Preview hidden";
 "Preview shown" = "Preview shown";
