@@ -277,7 +277,7 @@ Ronda manual pendiente (Ernesto):
 Nota: la pasada barata de `accessibilityLabel`/rol en las vistas propias
 se consideró para v0.6.0 y se pospone aquí, para no partir el trabajo.
 
-## Estado tras v0.14.0 (actualizado 2026-12-06)
+## Estado tras v0.15.0 (actualizado 2026-12-06)
 
 Los pasos acordados tras v0.8.0 (pegar URL como enlace, Compartir, RTF) y
 las candidatas hechas después están publicados: v0.9.0 (enlace, Compartir,
@@ -286,7 +286,8 @@ RTF), v0.10.0 (insertar imágenes, imprimir texto plano, Word), v0.11.0
 secciones, envolver la selección, tachado y cursiva en el editor; la
 primera solo con tag), v0.13.0 (aviso «Descargando de iCloud…», acciones
 de Atajos y diccionario AppleScript), v0.14.0 (Insertar enlace, Exportar
-como Excel, Copiar tabla y la prueba de sandbox). El detalle vive en el CHANGELOG;
+como Excel, Copiar tabla y la prueba de sandbox), v0.15.0 (permiso de
+carpeta para la versión con sandbox). El detalle vive en el CHANGELOG;
 aquí solo lo que queda por delante.
 
 - Modo concentración descartada el 2026-10-05 tras probarla (ver
@@ -300,8 +301,9 @@ aquí solo lo que queda por delante.
   propone (2026-12-06: retirado el límite «sin más candidatas antes de
   la 1.0»). La prueba de sandbox está hecha
   (2026-11-21, tabla en «Candidatas») y los marcadores por carpeta
-  también (2026-12-06, sin publicar, con su ronda manual hecha);
-  siguiente: la cuenta de Apple Developer
+  también (v0.15.0, con su ronda manual hecha). Siguiente: la cuenta
+  de Apple Developer, que Ernesto aún no ha dado de alta (2026-12-06);
+  mientras tanto, comprobar Writing Tools, que no depende de ella
 - Release automatizada por tag en CI: aplazada por Ernesto (2026-10-03).
   Desde 2026-10-04 las versiones nuevas llevan solo tag en GitHub, sin
   release ni `.dmg` (ver «Presentación» y DEPLOY)
@@ -343,8 +345,8 @@ aquí solo lo que queda por delante.
   | Abrir por ruta un archivo vecino (⌘-clic relativo) | **Con permiso de carpeta** (hecho 2026-12-06) | Sin él, `deny file-read-data …/otro.md`: el ⌘-clic pide la carpeta. El gancho de «Abrir en Marcus» con portapapeles privado falla igual (el portapapeles real del sistema sí trae permiso: comprobar con la firma definitiva) |
   | Mover a Aplicaciones | Apagado en sandbox (2026-12-06) | Escribía en `/Applications` y lanzaba un `sh`; la App Store instala donde debe |
   | Acción «Crear documento» sin carpeta | Pide la carpeta en sandbox (2026-12-06) | `Documentos` es en sandbox la carpeta del contenedor, invisible para el usuario. No ejecutable con firma ad hoc: se probará con la cuenta de desarrollador |
-  | Copiar como HTML, autoguardado al salir | Sin medir | Los ganchos tampoco actúan en el gemelo sin sandbox (sin ventana clave); van a la ronda manual. Copiar HTML comparte ruta con el HTML compartido |
-  | Guardar como, Abrir…, Insertar imagen por panel, arrastrar, ⌘V de Finder, ⌘-clic web y relativo, imprimir con panel, recientes | Ronda manual | Paneles y gestos del sistema: pasos en `dist/prueba-sandbox/PASOS-sandbox.md` |
+  | Guardar (⌘S) un vecino abierto por ⌘-clic, ⌘-clic web y relativo, exportar PDF y Compartir por panel, Copiar como HTML, Insertar imagen por panel, arrastrar, ⌘V de Finder, Abrir recientes | Funciona | Ronda manual de Ernesto del 2026-12-06 (pasos de los marcadores): «todo OK». Sin anotar aparte si la vista previa pinta sin permiso de carpeta una imagen recién insertada por panel, arrastre o ⌘V (si no, la franja lo resuelve) |
+  | Guardar como, Abrir… por panel, imprimir hasta el final, autoguardado al salir, abrir un `.xyz` por panel | Sin ronda propia | La ronda del 2026-11-21 que los cubría no consta hecha; entran en la ronda bajo sandbox con la firma definitiva (ver «Qué es la 1.0») |
 
   Ruido conocido del registro, sin efecto: `linkd.autoShortcut` (Atajos
   sin equipo), `DetachedSignatures`, `iokit-open-user-client

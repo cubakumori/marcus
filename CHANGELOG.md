@@ -8,6 +8,16 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ## [Sin publicar]
 
+## [0.15.0] - 2026-12-06
+
+Marcus queda listo para el sandbox de la Mac App Store: allí macOS solo
+le entrega el documento que abres, y ahora Marcus pide la carpeta —solo
+cuando hace falta, y la recuerda— para mostrar las imágenes, incluirlas
+al exportar y seguir los enlaces a otros archivos. Quien construye
+Marcus desde el código no nota nada. Solo tag en GitHub. Arranque:
+214 ms hasta poder teclear en el bundle con sandbox, con un marcador que
+resolver (2026-12-06); presupuestos de rendimiento en release, en verde.
+
 ### Añadido
 
 - Permiso de carpeta para la versión con sandbox (Mac App Store), con el

@@ -9,7 +9,7 @@ el App Store se evaluará después.
 
 ## Estado actual
 
-Hay versiones etiquetadas (última publicada: v0.14.0, solo tag; hasta la
+Hay versiones etiquetadas (última publicada: v0.15.0, solo tag; hasta la
 v0.11.0, releases con `.app` y `.dmg` firmados ad-hoc). El binario se construye con SwiftPM y el Info.plist va
 embebido en el ejecutable, así que para desarrollo basta con:
 
@@ -89,7 +89,9 @@ Conviene incluir estas dos líneas en las notas de cada release de GitHub.
 
 Si el usuario abre Marcus desde Descargas, el Escritorio o dentro del
 `.dmg`, la app se ofrece a moverse a Aplicaciones y se relanza desde allí
-(`MoveToApplications`); con «No volver a preguntar» no insiste. Para las
+(`MoveToApplications`); con «No volver a preguntar» no insiste. En
+sandbox (el bundle de prueba y la futura versión de la App Store) la
+oferta no existe. Para las
 pruebas con `dist/Marcus.app` basta responder «No mover», o lanzar con
 `-MarcusSkipMoveToApplications YES`.
 

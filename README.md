@@ -101,7 +101,8 @@ other text format as honest plain text. Nothing else.
   Declared in the Info.plist, so they cost nothing at launch. Services
   follow the copy of Marcus the system knows about, so when Marcus runs
   from Downloads, the Desktop or the disk image it offers to move itself
-  to the Applications folder (declinable, once or for good).
+  to the Applications folder (declinable, once or for good; never in the
+  sandboxed App Store build).
 - Files still in the cloud: opening a file that iCloud Drive (or any File
   Provider) has evicted from disk shows "Downloading from iCloud…" and
   opens it as soon as the bytes arrive, instead of blocking silently in
