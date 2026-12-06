@@ -8,6 +8,10 @@ public struct RenderedPreview: @unchecked Sendable {
     public let string: NSAttributedString
     /// Heading anchors in document order, for the editor→preview sync.
     public let anchors: [PreviewAnchor]
+    /// Local image files the document references that could not be shown
+    /// (missing, not an image, or out of reach in the sandbox — the app
+    /// tells those apart and asks for the folder).
+    public let unloadedImages: [URL]
 }
 
 extension NSAttributedString.Key {
@@ -99,7 +103,8 @@ public enum MarkdownPreviewRenderer {
         let document = Document(parsing: text)
         var visitor = AttributedStringVisitor(options: options)
         let string = visitor.visit(document)
-        return RenderedPreview(string: string, anchors: anchors(in: string, lineOffset: lineOffset))
+        return RenderedPreview(string: string, anchors: anchors(in: string, lineOffset: lineOffset),
+                               unloadedImages: visitor.unloadedImages)
     }
 
     private static func anchors(in string: NSAttributedString, lineOffset: Int) -> [PreviewAnchor] {
@@ -234,6 +239,8 @@ private struct AttributedStringVisitor: MarkupVisitor {
     // Inline state, pushed/popped around children visits.
     private var font: NSFont
     private var color: NSColor
+    /// Local image files that could not be loaded, in document order.
+    private(set) var unloadedImages: [URL] = []
 
     init(options: PreviewRenderOptions) {
         self.options = options
@@ -530,11 +537,10 @@ private struct AttributedStringVisitor: MarkupVisitor {
                 .foregroundColor: theme.palette.secondaryText,
             ])
         }
-        guard let source = image.source,
-              let url = LinkDestination.url(source, relativeTo: options.baseURL),
-              url.isFileURL,
-              let loaded = PreviewImageCache.shared.image(at: url)
-        else {
+        let fileURL = image.source.flatMap { LinkDestination.url($0, relativeTo: options.baseURL) }
+            .flatMap { $0.isFileURL ? $0 : nil }
+        guard let fileURL, let loaded = PreviewImageCache.shared.image(at: fileURL) else {
+            if let fileURL { unloadedImages.append(fileURL.standardizedFileURL) }
             return NSAttributedString(string: "[\(image.source ?? String(localized: "image", bundle: .module))]", attributes: [
                 .font: theme.bodyFont,
                 .foregroundColor: theme.palette.secondaryText,
