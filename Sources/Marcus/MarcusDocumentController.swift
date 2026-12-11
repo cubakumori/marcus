@@ -47,9 +47,72 @@ final class MarcusDocumentController: NSDocumentController {
             completionHandler(nil, false, CocoaError(.userCancelled))
             return
         }
+        let completionHandler = explainingRefusal(of: url, display: displayDocument, completionHandler)
         afterDownload(of: url, completionHandler) { completion in
             super.openDocument(withContentsOf: url, display: displayDocument, completionHandler: completion)
         }
+    }
+
+    // MARK: - A refused file, said up front
+
+    /// A file opened from Finder ("Open With → Marcus") that Marcus
+    /// refuses used to leave the alert behind the Finder window, and the
+    /// alert did not say the file could open after all. Now Marcus comes
+    /// forward before any open error, and for a file that would open as
+    /// text with "Open any text file" on, the alert offers to turn it on.
+    private func explainingRefusal(
+        of url: URL, display: Bool,
+        _ completionHandler: @escaping (NSDocument?, Bool, Error?) -> Void
+    ) -> (NSDocument?, Bool, Error?) -> Void {
+        { [weak self] document, alreadyOpen, error in
+            guard let error, !Self.isCancellation(error) else {
+                completionHandler(document, alreadyOpen, error)
+                return
+            }
+            NSApp.activate(ignoringOtherApps: true)
+            guard let self, self.wouldOpenAsText(url) else {
+                completionHandler(document, alreadyOpen, error)
+                return
+            }
+            if self.offerOpenAnyText(for: error) {
+                UserDefaults.standard.set(true, forKey: OpenAnyText.defaultsKey)
+                self.openDocument(withContentsOf: url, display: display, completionHandler: completionHandler)
+            } else {
+                // Already answered here: AppKit must not show its own alert.
+                completionHandler(nil, false, CocoaError(.userCancelled))
+            }
+        }
+    }
+
+    private static func isCancellation(_ error: Error) -> Bool {
+        let error = error as NSError
+        return error.domain == NSCocoaErrorDomain && error.code == NSUserCancelledError
+    }
+
+    /// Refused only because "Open any text file" is off: the file exists,
+    /// no declared type takes it, and it is not one of the never-text
+    /// categories.
+    private func wouldOpenAsText(_ url: URL) -> Bool {
+        guard !OpenAnyText.enabled, url.isFileURL,
+              FileManager.default.fileExists(atPath: url.path),
+              !refusesAsText(url),
+              let type = try? super.typeForContents(of: url)
+        else { return false }
+        return documentClass(forType: type) == nil
+    }
+
+    /// The system's own words for the refusal, plus the way out.
+    private func offerOpenAnyText(for error: Error) -> Bool {
+        let error = error as NSError
+        let alert = NSAlert()
+        alert.alertStyle = .informational
+        alert.messageText = error.localizedDescription
+        let reason = error.localizedFailureReason ?? ""
+        let hint = L("To open it, turn on “Open any text file” in Settings.")
+        alert.informativeText = reason.isEmpty ? hint : reason + "\n\n" + hint
+        alert.addButton(withTitle: L("Turn On and Open"))
+        alert.addButton(withTitle: L("Cancel"))
+        return alert.runModal() == .alertFirstButtonReturn
     }
 
     /// Session restoration at login goes this way; the Desktop may well

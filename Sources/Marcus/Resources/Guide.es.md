@@ -294,7 +294,9 @@ con el nombre del documento.
   texto — editado como texto plano honesto, guardado como lo que ya
   era e impreso (⌘P) como texto monoespaciado, con las líneas largas
   partidas al borde de la página. Los formatos que nunca son texto (imágenes, audio, archivos
-  comprimidos…) se siguen rechazando.
+  comprimidos…) se siguen rechazando. Si abres un archivo de texto con
+  el ajuste apagado —por ejemplo, desde Finder con «Abrir con» →
+  Marcus—, Marcus pasa al frente y te ofrece «Activar y abrir».
 - **Recuento de palabras**: Visualización → Mostrar recuento de
   palabras. La barra dice además el formato del documento.
 - **Olvidar carpetas permitidas** (solo en la versión de la App Store):

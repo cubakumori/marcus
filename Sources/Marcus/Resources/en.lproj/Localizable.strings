@@ -153,6 +153,8 @@
 "This document has no tables" = "This document has no tables";
 "This file was changed by another application" = "This file was changed by another application";
 "This format (%@) has no preview. Marcus is a primary tool for text, optimized for Markdown." = "This format (%@) has no preview. Marcus is a primary tool for text, optimized for Markdown.";
+"To open it, turn on “Open any text file” in Settings." = "To open it, turn on “Open any text file” in Settings.";
+"Turn On and Open" = "Turn On and Open";
 "Undo" = "Undo";
 "Use Selection for Find" = "Use Selection for Find";
 "View" = "View";

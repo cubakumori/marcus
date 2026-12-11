@@ -8,6 +8,16 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Abrir un archivo que Marcus rechaza ya no deja el aviso escondido:
+  Marcus pasa al frente antes de mostrarlo, también si lo abriste desde
+  Finder («Abrir con» → Marcus). Y si el archivo es de texto (HTML, CSS,
+  JSON…) y solo falta el ajuste «Abrir cualquier archivo de texto», el
+  aviso lo dice y ofrece «Activar y abrir», que marca el ajuste y abre el
+  archivo. Imágenes, PDF, audio o comprimidos siguen con el aviso de
+  siempre.
+
 ## [0.15.0] - 2026-12-06
 
 Marcus queda listo para el sandbox de la Mac App Store: allí macOS solo

@@ -273,7 +273,9 @@ the document.
   open panel accepts any text format — edited as honest plain text,
   saved back as whatever it already was, and printed (⌘P) as plain
   monospaced text, long lines wrapped at the page edge. Formats that are
-  never text (images, audio, archives…) are still refused.
+  never text (images, audio, archives…) are still refused. If you open a
+  text file with the setting off —say, from Finder with "Open With" →
+  Marcus—, Marcus comes to the front and offers "Turn On and Open".
 - **Word count**: View → Show Word Count. The bar also names the
   document's format.
 - **Forget Allowed Folders** (App Store version only): takes back the

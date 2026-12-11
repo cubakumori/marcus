@@ -792,6 +792,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Este formato (%@) no admite vista previa. Marcus es una herramienta primaria para texto, optimizada para Markdown." } }
       }
     },
+    "To open it, turn on “Open any text file” in Settings." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Para abrirlo, activa «Abrir cualquier archivo de texto» en Ajustes." } }
+      }
+    },
+    "Turn On and Open" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar y abrir" } }
+      }
+    },
     "Undo" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Deshacer" } }
