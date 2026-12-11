@@ -107,9 +107,9 @@ final class MarcusDocumentController: NSDocumentController {
         let alert = NSAlert()
         alert.alertStyle = .informational
         alert.messageText = error.localizedDescription
-        let reason = error.localizedFailureReason ?? ""
-        let hint = L("To open it, turn on “Open any text file” in Settings.")
-        alert.informativeText = reason.isEmpty ? hint : reason + "\n\n" + hint
+        // localizedDescription already carries the reason ("Marcus cannot
+        // open files in the … format"); repeating it below read twice.
+        alert.informativeText = L("To open it, turn on “Open any text file” in Settings.")
         alert.addButton(withTitle: L("Turn On and Open"))
         alert.addButton(withTitle: L("Cancel"))
         return alert.runModal() == .alertFirstButtonReturn
