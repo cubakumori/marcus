@@ -54,7 +54,11 @@ final class ServicesProvider: NSObject {
         NSApp.activate(ignoringOtherApps: true)
         for url in urls {
             NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { _, _, error in
-                if let error { NSApp.presentError(error) }
+                // A cancel was already answered (the "Turn On and Open"
+                // alert, the iCloud wait): nothing more to say.
+                if let error, (error as? CocoaError)?.code != .userCancelled {
+                    NSApp.presentError(error)
+                }
             }
         }
     }
