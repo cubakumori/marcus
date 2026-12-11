@@ -8,6 +8,12 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
 
 ## [Sin publicar]
 
+## [0.16.0] - 2026-12-11
+
+Abrir desde Finder un archivo que Marcus rechaza ya no deja el aviso
+escondido detrás, y si es un archivo de texto el propio aviso ofrece
+activar el ajuste que lo abre. Solo tag en GitHub.
+
 ### Cambiado
 
 - Abrir un archivo que Marcus rechaza ya no deja el aviso escondido:
@@ -16,7 +22,8 @@ versión sea `0.x`, la API y el comportamiento pueden cambiar entre minors.
   JSON…) y solo falta el ajuste «Abrir cualquier archivo de texto», el
   aviso lo dice y ofrece «Activar y abrir», que marca el ajuste y abre el
   archivo. Imágenes, PDF, audio o comprimidos siguen con el aviso de
-  siempre.
+  siempre. Lo mismo al abrir desde el menú Servicios («Abrir en
+  Marcus»), donde «Cancelar» ya no deja detrás un segundo aviso.
 
 ## [0.15.0] - 2026-12-06
 

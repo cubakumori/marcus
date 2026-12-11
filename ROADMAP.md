@@ -277,7 +277,7 @@ Ronda manual pendiente (Ernesto):
 Nota: la pasada barata de `accessibilityLabel`/rol en las vistas propias
 se consideró para v0.6.0 y se pospone aquí, para no partir el trabajo.
 
-## Estado tras v0.15.0 (actualizado 2026-12-06)
+## Estado tras v0.16.0 (actualizado 2026-12-11)
 
 Los pasos acordados tras v0.8.0 (pegar URL como enlace, Compartir, RTF) y
 las candidatas hechas después están publicados: v0.9.0 (enlace, Compartir,
@@ -287,7 +287,8 @@ secciones, envolver la selección, tachado y cursiva en el editor; la
 primera solo con tag), v0.13.0 (aviso «Descargando de iCloud…», acciones
 de Atajos y diccionario AppleScript), v0.14.0 (Insertar enlace, Exportar
 como Excel, Copiar tabla y la prueba de sandbox), v0.15.0 (permiso de
-carpeta para la versión con sandbox). El detalle vive en el CHANGELOG;
+carpeta para la versión con sandbox), v0.16.0 (aviso en primer plano al
+rechazar un archivo, con «Activar y abrir» para los de texto). El detalle vive en el CHANGELOG;
 aquí solo lo que queda por delante.
 
 - Modo concentración descartada el 2026-10-05 tras probarla (ver
